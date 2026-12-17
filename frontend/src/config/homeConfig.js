@@ -22,14 +22,14 @@ export const EXPLORE_FEATURES = [
     description: 'Track fog, winter rain, and Himalayan snowfall patterns.',
     path: '/radar',
     icon: Radar,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Preparation',
     description: 'Home readiness and cold-snap checklists for Indian winters.',
     path: '/preparation',
     icon: ShieldCheck,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Lifestyle',

@@ -7,6 +7,7 @@ import PlaceholderPage from './components/PlaceholderPage';
 import { PAGES } from './config/pages';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
+import PreparationPage from './pages/PreparationPage';
 import WinterWeatherPage from './pages/WinterWeatherPage';
 
 const LiveRadarPage = lazy(() => import('./pages/LiveRadarPage'));
@@ -45,6 +46,8 @@ export default function App() {
             element = <HomePage />;
           } else if (page.path === '/weather') {
             element = <WinterWeatherPage />;
+          } else if (page.path === '/preparation') {
+            element = <PreparationPage />;
           } else if (page.path === '/radar') {
             element = (
               <Suspense fallback={<RadarFallback />}>
