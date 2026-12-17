@@ -120,6 +120,48 @@ export async function fetchIndiaCitiesCurrentWeather(cities, { signal } = {}) {
   });
 }
 
+/**
+ * Fetch current point weather (temperature, feels-like, rain, snowfall, wind)
+ * for the Live Weather Radar page.
+ */
+export async function fetchPointRadarWeather(latitude, longitude, { signal } = {}) {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    timezone: 'auto',
+    current: [
+      'temperature_2m',
+      'apparent_temperature',
+      'rain',
+      'snowfall',
+      'wind_speed_10m',
+      'weather_code',
+    ].join(','),
+  });
+
+  const response = await fetch(`${FORECAST_ENDPOINT}?${params.toString()}`, {
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Point weather request failed (HTTP ${response.status}).`);
+  }
+
+  const data = await response.json();
+  const current = data?.current ?? {};
+
+  return {
+    time: current.time ?? null,
+    timezoneAbbreviation: data?.timezone_abbreviation ?? null,
+    temperature: current.temperature_2m ?? null,
+    feelsLike: current.apparent_temperature ?? null,
+    rain: current.rain ?? null,
+    snowfall: current.snowfall ?? null,
+    windSpeed: current.wind_speed_10m ?? null,
+    weatherCode: current.weather_code ?? null,
+  };
+}
+
 function normalizeForecastResponse(data) {
   const currentRaw = data?.current ?? {};
   const hourlyRaw = data?.hourly ?? {};

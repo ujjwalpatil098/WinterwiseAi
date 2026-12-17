@@ -1,10 +1,31 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { RefreshCw } from 'lucide-react';
+import Card from './components/Card';
 import Layout from './components/Layout';
 import PlaceholderPage from './components/PlaceholderPage';
 import { PAGES } from './config/pages';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import WinterWeatherPage from './pages/WinterWeatherPage';
+
+const LiveRadarPage = lazy(() => import('./pages/LiveRadarPage'));
+
+function RadarFallback() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <Card>
+        <div className="flex items-center gap-3 text-ink-muted" role="status">
+          <RefreshCw
+            className="h-5 w-5 animate-spin text-winter-blue"
+            aria-hidden="true"
+          />
+          <span className="text-sm font-medium">Loading Live Weather Radar...</span>
+        </div>
+      </Card>
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -24,6 +45,12 @@ export default function App() {
             element = <HomePage />;
           } else if (page.path === '/weather') {
             element = <WinterWeatherPage />;
+          } else if (page.path === '/radar') {
+            element = (
+              <Suspense fallback={<RadarFallback />}>
+                <LiveRadarPage />
+              </Suspense>
+            );
           }
           return <Route key={page.path} path={page.path} element={element} />;
         })}
