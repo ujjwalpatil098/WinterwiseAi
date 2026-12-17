@@ -10,7 +10,7 @@ import {
 import Button from '../components/Button';
 import Card from '../components/Card';
 import PageHeader from '../components/PageHeader';
-import WinterIllustration from '../components/illustrations/WinterIllustration';
+import CartoonScene from '../components/illustrations/CartoonScene';
 import LocationSearchBar from '../components/weather/LocationSearchBar';
 import { DEFAULT_LOCATION, OPEN_METEO_URL } from '../config/weatherConfig';
 import { buildWellnessGuidance } from '../config/wellnessConfig';
@@ -291,12 +291,10 @@ export default function WellnessPage() {
               {guidance.sections.map((section) => (
                 <Card key={section.id} className="flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-3">
-                      <WinterIllustration itemKey={section.id} className="w-10 h-10 shrink-0" />
-                      <h3 className="text-base sm:text-lg font-bold text-ink">
-                        {section.title}
-                      </h3>
-                    </div>
+                    <CartoonScene sceneKey={section.id} className="w-full h-36 mb-4" />
+                    <h3 className="text-base sm:text-lg font-bold text-ink">
+                      {section.title}
+                    </h3>
                     <ul className="mt-3 space-y-2.5 text-sm text-ink-muted leading-relaxed">
                       {section.items.map((point) => (
                         <li key={point} className="flex items-start gap-2">
@@ -341,9 +339,9 @@ export default function WellnessPage() {
             </div>
 
             <Card className="border-amber/60 bg-white">
-              <div className="flex items-start gap-3.5">
-                <WinterIllustration itemKey="heating-safety" className="w-11 h-11 shrink-0" />
-                <div className="flex-1">
+              <div className="space-y-4">
+                <CartoonScene sceneKey="heating-safety" className="w-full h-40" />
+                <div>
                   <div className="flex items-center gap-2">
                     <Flame className="h-4 w-4 text-amber shrink-0" aria-hidden="true" />
                     <h2 className="text-lg font-bold text-ink">
