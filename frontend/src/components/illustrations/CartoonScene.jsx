@@ -1,152 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
+import StorybookChild from './StorybookChild';
 
 function DollBase({
   cx = 80,
   cy = 58,
-  sweaterColor = '#2563EB',
   hat = false,
   scarf = false,
   armsUp = false,
   armWave = false,
+  variant = 'girl',
+  expression = 'happy',
 }) {
+  // Position the 200x195 StorybookChild cleanly inside existing 160x104 scenes
+  const scale = 0.44;
+  const tx = cx - 100 * scale;
+  const ty = cy - 104 * scale;
+
   return (
-    <g>
-      {/* Legs */}
-      <rect x={cx - 10} y={cy + 20} width="7" height="16" rx="3.5" fill="#1E293B" />
-      <rect x={cx + 3} y={cy + 20} width="7" height="16" rx="3.5" fill="#1E293B" />
-      {/* Warm socks/shoes */}
-      <rect x={cx - 12} y={cy + 33} width="10" height="5" rx="2.5" fill="#F59E0B" />
-      <rect x={cx + 2} y={cy + 33} width="10" height="5" rx="2.5" fill="#F59E0B" />
-
-      {/* Torso / Sweater */}
-      <rect
-        x={cx - 14}
-        y={cy - 2}
-        width="28"
-        height="24"
-        rx="9"
-        fill={sweaterColor}
-        stroke="#0B1F33"
-        strokeWidth="2"
+    <g transform={`translate(${tx}, ${ty}) scale(${scale})`}>
+      <StorybookChild
+        variant={variant}
+        expression={expression}
+        hat={hat}
+        scarf={scarf}
+        armsUp={armsUp}
+        armWave={armWave}
+        showShadow={false}
       />
-
-      {/* Left arm */}
-      <path
-        d={
-          armsUp
-            ? `M${cx - 13} ${cy + 4} L${cx - 24} ${cy - 12}`
-            : `M${cx - 13} ${cy + 4} L${cx - 21} ${cy + 16}`
-        }
-        stroke={sweaterColor}
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      <circle
-        cx={armsUp ? cx - 24 : cx - 21}
-        cy={armsUp ? cy - 12 : cy + 16}
-        r="3.5"
-        fill="#FDBA74"
-        stroke="#0B1F33"
-        strokeWidth="1.5"
-      />
-
-      {/* Right arm */}
-      <g className={armWave ? 'ww-anim-arm' : ''}>
-        <path
-          d={
-            armsUp
-              ? `M${cx + 13} ${cy + 4} L${cx + 24} ${cy - 12}`
-              : `M${cx + 13} ${cy + 4} L${cx + 22} ${cy + 13}`
-          }
-          stroke={sweaterColor}
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <circle
-          cx={armsUp ? cx + 24 : cx + 22}
-          cy={armsUp ? cy - 12 : cy + 13}
-          r="3.5"
-          fill="#FDBA74"
-          stroke="#0B1F33"
-          strokeWidth="1.5"
-        />
-      </g>
-
-      {/* Scarf */}
-      {scarf && (
-        <g>
-          <rect
-            x={cx - 11}
-            y={cy - 5}
-            width="22"
-            height="6"
-            rx="3"
-            fill="#F59E0B"
-            stroke="#0B1F33"
-            strokeWidth="1.5"
-          />
-          <rect
-            x={cx + 3}
-            y={cy - 1}
-            width="6"
-            height="12"
-            rx="2.5"
-            fill="#F59E0B"
-            stroke="#0B1F33"
-            strokeWidth="1.5"
-          />
-        </g>
-      )}
-
-      {/* Doll Head */}
-      <circle
-        cx={cx}
-        cy={cy - 18}
-        r="14"
-        fill="#FED7AA"
-        stroke="#0B1F33"
-        strokeWidth="2"
-      />
-      {/* Hair */}
-      <path
-        d={`M${cx - 13} ${cy - 20} C${cx - 13} ${cy - 33}, ${cx + 13} ${cy - 33}, ${cx + 13} ${cy - 20} C${cx + 7} ${cy - 26}, ${cx - 7} ${cy - 26}, ${cx - 13} ${cy - 20} Z`}
-        fill="#1E293B"
-      />
-      {/* Eyes & Smile */}
-      <circle cx={cx - 5} cy={cy - 18} r="1.8" fill="#0B1F33" />
-      <circle cx={cx + 5} cy={cy - 18} r="1.8" fill="#0B1F33" />
-      <circle cx={cx - 8} cy={cy - 14} r="2" fill="#FB7185" opacity="0.45" />
-      <circle cx={cx + 8} cy={cy - 14} r="2" fill="#FB7185" opacity="0.45" />
-      <path
-        d={`M${cx - 4} ${cy - 12} Q${cx} ${cy - 9} ${cx + 4} ${cy - 12}`}
-        stroke="#0B1F33"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        fill="none"
-      />
-
-      {/* Winter Cap */}
-      {hat && (
-        <g>
-          <path
-            d={`M${cx - 14} ${cy - 22} C${cx - 14} ${cy - 36}, ${cx + 14} ${cy - 36}, ${cx + 14} ${cy - 22} Z`}
-            fill="#2563EB"
-            stroke="#0B1F33"
-            strokeWidth="1.8"
-          />
-          <rect
-            x={cx - 15}
-            y={cy - 24}
-            width="30"
-            height="5"
-            rx="2.5"
-            fill="#FFFFFF"
-            stroke="#0B1F33"
-            strokeWidth="1.5"
-          />
-          <circle cx={cx} cy={cy - 36} r="3.5" fill="#F59E0B" stroke="#0B1F33" strokeWidth="1.5" />
-        </g>
-      )}
     </g>
   );
 }

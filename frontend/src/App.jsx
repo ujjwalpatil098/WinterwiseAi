@@ -6,6 +6,7 @@ import Layout from './components/Layout';
 import PlaceholderPage from './components/PlaceholderPage';
 import { PAGES } from './config/pages';
 import AssistantPage from './pages/AssistantPage';
+import CharacterPreviewPage from './pages/CharacterPreviewPage';
 import HomePage from './pages/HomePage';
 import LifestylePage from './pages/LifestylePage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -66,6 +67,7 @@ export default function App() {
           }
           return <Route key={page.path} path={page.path} element={element} />;
         })}
+        <Route path="/character-preview" element={<CharacterPreviewPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Layout>
