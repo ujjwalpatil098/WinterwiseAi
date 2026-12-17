@@ -22,6 +22,7 @@ import {
   INDIA_WINTER_CITIES,
   OPEN_METEO_URL,
 } from '../config/weatherConfig';
+import { reverseGeocode } from '../services/geocodingApi';
 import {
   fetchIndiaCitiesCurrentWeather,
   fetchWeatherForecast,
@@ -150,16 +151,28 @@ export default function HomePage() {
     setLocationNotice(null);
 
     navigator.geolocation.getCurrentPosition(
-      (position) => {
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        let resolved = null;
+        try {
+          resolved = await reverseGeocode(lat, lon);
+        } catch {
+          resolved = null;
+        }
         setLocating(false);
-        setSelectedLocation({
-          id: 'device-location',
-          name: 'Your Location',
-          admin1: `${position.coords.latitude.toFixed(2)}°N`,
-          country: `${position.coords.longitude.toFixed(2)}°E`,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        });
+        setSelectedLocation(
+          resolved
+            ? { ...resolved, id: 'device-location' }
+            : {
+                id: 'device-location',
+                name: 'Your Location',
+                admin1: `${lat.toFixed(2)}°N`,
+                country: `${lon.toFixed(2)}°E`,
+                latitude: lat,
+                longitude: lon,
+              }
+        );
       },
       (geoError) => {
         setLocating(false);

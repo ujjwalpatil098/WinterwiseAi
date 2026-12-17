@@ -18,8 +18,12 @@ import {
 import {
   fetchIndiaCitiesCurrentWeather,
   fetchWeatherForecast,
-  searchCities,
 } from '../services/weatherApi';
+import {
+  OSM_ATTRIBUTION_URL,
+  reverseGeocode,
+  searchPlaces,
+} from '../services/geocodingApi';
 
 function isOutsideIndiaTimezone(timezone) {
   if (!timezone) return false;
@@ -162,15 +166,15 @@ export default function WinterWeatherPage() {
     setHasSearched(true);
 
     try {
-      const cities = await searchCities(trimmed, { signal: controller.signal });
+      const places = await searchPlaces(trimmed, { signal: controller.signal });
       if (requestId !== searchRequestIdRef.current) return;
-      setSearchResults(cities);
+      setSearchResults(places);
     } catch (err) {
       if (err?.name === 'AbortError') return;
       if (requestId !== searchRequestIdRef.current) return;
       setSearchResults([]);
       setSearchError(
-        'Could not search Indian cities right now. Please check your connection and retry.'
+        'Could not search places in India right now. Please check your connection and retry.'
       );
     } finally {
       if (requestId === searchRequestIdRef.current) {
@@ -213,16 +217,29 @@ export default function WinterWeatherPage() {
     setLocationNotice(null);
 
     navigator.geolocation.getCurrentPosition(
-      (position) => {
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        let resolved = null;
+        try {
+          resolved = await reverseGeocode(lat, lon);
+        } catch {
+          resolved = null;
+        }
         setLocating(false);
-        setSelectedLocation({
-          id: 'device-location',
-          name: 'Your Location',
-          admin1: `${position.coords.latitude.toFixed(2)}°N`,
-          country: `${position.coords.longitude.toFixed(2)}°E`,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        });
+        setSelectedLocation(
+          resolved
+            ? { ...resolved, id: 'device-location', isDeviceLocation: true }
+            : {
+                id: 'device-location',
+                isDeviceLocation: true,
+                name: 'Your Location',
+                admin1: `${lat.toFixed(2)}°N`,
+                country: `${lon.toFixed(2)}°E`,
+                latitude: lat,
+                longitude: lon,
+              }
+        );
         setSearchResults([]);
         setHasSearched(false);
         setSearchError(null);
@@ -364,7 +381,7 @@ export default function WinterWeatherPage() {
 
         <div className="pt-2 text-xs text-ink-muted flex flex-wrap items-center justify-between gap-2">
           <span>
-            Weather and geocoding data provided by{' '}
+            Weather data provided by{' '}
             <a
               href={OPEN_METEO_URL}
               target="_blank"
@@ -372,6 +389,16 @@ export default function WinterWeatherPage() {
               className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue rounded"
             >
               Open-Meteo
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            . Place search by{' '}
+            <a
+              href={OSM_ATTRIBUTION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue rounded"
+            >
+              © OpenStreetMap contributors
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             .

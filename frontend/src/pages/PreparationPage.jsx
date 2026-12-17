@@ -23,7 +23,12 @@ import {
   buildPreparationPlan,
 } from '../config/preparationConfig';
 import { DEFAULT_LOCATION, OPEN_METEO_URL } from '../config/weatherConfig';
-import { fetchWeatherForecast, searchCities } from '../services/weatherApi';
+import {
+  OSM_ATTRIBUTION_URL,
+  reverseGeocode,
+  searchPlaces,
+} from '../services/geocodingApi';
+import { fetchWeatherForecast } from '../services/weatherApi';
 import { formatLocationLabel, formatMetric } from '../utils/weatherHelpers';
 
 function readCheckedMapFromStorage() {
@@ -159,15 +164,15 @@ export default function PreparationPage() {
     setHasSearched(true);
 
     try {
-      const cities = await searchCities(trimmed, { signal: controller.signal });
+      const places = await searchPlaces(trimmed, { signal: controller.signal });
       if (requestId !== searchRequestIdRef.current) return;
-      setSearchResults(cities);
+      setSearchResults(places);
     } catch (err) {
       if (err?.name === 'AbortError') return;
       if (requestId !== searchRequestIdRef.current) return;
       setSearchResults([]);
       setSearchError(
-        'Could not search Indian cities right now. Please check your connection and retry.'
+        'Could not search places in India right now. Please check your connection and retry.'
       );
     } finally {
       if (requestId === searchRequestIdRef.current) {
@@ -202,16 +207,28 @@ export default function PreparationPage() {
     setLocationNotice(null);
 
     navigator.geolocation.getCurrentPosition(
-      (position) => {
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        let resolved = null;
+        try {
+          resolved = await reverseGeocode(lat, lon);
+        } catch {
+          resolved = null;
+        }
         setLocating(false);
-        setSelectedLocation({
-          id: 'device-location',
-          name: 'Your Location',
-          admin1: `${position.coords.latitude.toFixed(2)}°N`,
-          country: `${position.coords.longitude.toFixed(2)}°E`,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        });
+        setSelectedLocation(
+          resolved
+            ? { ...resolved, id: 'device-location' }
+            : {
+                id: 'device-location',
+                name: 'Your Location',
+                admin1: `${lat.toFixed(2)}°N`,
+                country: `${lon.toFixed(2)}°E`,
+                latitude: lat,
+                longitude: lon,
+              }
+        );
         setSearchResults([]);
         setHasSearched(false);
         setSearchError(null);
@@ -569,6 +586,16 @@ export default function PreparationPage() {
             className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
           >
             Open-Meteo
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+          . Place search by{' '}
+          <a
+            href={OSM_ATTRIBUTION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+          >
+            © OpenStreetMap contributors
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
           .

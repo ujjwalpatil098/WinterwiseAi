@@ -1,43 +1,4 @@
-const GEOCODING_ENDPOINT = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_ENDPOINT = 'https://api.open-meteo.com/v1/forecast';
-
-/**
- * Search cities by name using the Open-Meteo Geocoding API.
- */
-export async function searchCities(query, { signal } = {}) {
-  const trimmed = query.trim();
-  if (!trimmed) return [];
-
-  const params = new URLSearchParams({
-    name: trimmed,
-    count: '6',
-    language: 'en',
-    countryCode: 'IN',
-    format: 'json',
-  });
-
-  const response = await fetch(`${GEOCODING_ENDPOINT}?${params.toString()}`, {
-    signal,
-  });
-
-  if (!response.ok) {
-    throw new Error(`City search failed (HTTP ${response.status}).`);
-  }
-
-  const data = await response.json();
-  if (!Array.isArray(data.results)) {
-    return [];
-  }
-
-  return data.results.map((item) => ({
-    id: `${item.id ?? `${item.latitude}-${item.longitude}`}`,
-    name: item.name ?? 'Unknown',
-    admin1: item.admin1 ?? '',
-    country: item.country ?? '',
-    latitude: item.latitude,
-    longitude: item.longitude,
-  }));
-}
 
 /**
  * Fetch current conditions, 24-hour hourly forecast, and 10-day daily forecast

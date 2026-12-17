@@ -12,9 +12,20 @@ export function formatMetric(value, suffix = '', decimals = 0) {
 
 export function formatLocationLabel(location) {
   if (!location) return 'Not available';
-  return [location.name, location.admin1, location.country]
-    .filter(Boolean)
-    .join(', ');
+  if (location.taluka || location.district || location.state) {
+    const parts = [
+      location.name,
+      location.taluka,
+      location.district,
+      location.state,
+    ].filter(Boolean);
+    return parts.length > 0 ? parts.join(', ') : 'Not available';
+  }
+  return (
+    [location.name, location.admin1, location.country]
+      .filter(Boolean)
+      .join(', ') || 'Not available'
+  );
 }
 
 export function formatHourLabel(isoString) {

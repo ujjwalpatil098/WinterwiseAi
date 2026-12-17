@@ -1,4 +1,5 @@
 import { LocateFixed, MapPin, Search, X } from 'lucide-react';
+import { OSM_ATTRIBUTION_URL } from '../../services/geocodingApi';
 import { formatLocationLabel } from '../../utils/weatherHelpers';
 import Button from '../Button';
 import Card from '../Card';
@@ -35,7 +36,7 @@ export default function LocationSearchBar({
             )}
           </div>
           <p className="mt-1 text-xs text-ink-muted">
-            Search any city or use your device location for local winter conditions.
+            Search any Indian village, taluka, town or city (press Enter or Search).
           </p>
         </div>
 
@@ -43,7 +44,7 @@ export default function LocationSearchBar({
           onSubmit={onSearchSubmit}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto"
           role="search"
-          aria-label="Search city weather"
+          aria-label="Search place in India"
         >
           <div className="relative flex-1 sm:w-64">
             <Search
@@ -54,8 +55,8 @@ export default function LocationSearchBar({
               type="search"
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
-              placeholder="Search Indian city (e.g., Shimla, Delhi)"
-              aria-label="City name"
+              placeholder="Village, taluka, town or city"
+              aria-label="Indian village, town, or city name"
               className="w-full rounded-xl border border-frost-gray bg-snow pl-9 pr-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-winter-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-winter-blue/30"
             />
           </div>
@@ -111,11 +112,14 @@ export default function LocationSearchBar({
           role="status"
           className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-frost-gray bg-snow px-3.5 py-2.5 text-sm text-ink-muted"
         >
-          <span>No matching cities found. Try another city name.</span>
+          <span>
+            No matching place found in India. Try searching its taluka or a
+            nearby town.
+          </span>
           <button
             type="button"
             onClick={onClearResults}
-            className="text-xs font-medium text-winter-blue hover:underline cursor-pointer"
+            className="text-xs font-medium text-winter-blue hover:underline cursor-pointer shrink-0"
           >
             Dismiss
           </button>
@@ -139,22 +143,39 @@ export default function LocationSearchBar({
             </button>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {results.map((city) => (
-              <li key={city.id}>
-                <button
-                  type="button"
-                  onClick={() => onSelectLocation(city)}
-                  className="w-full text-left rounded-xl border border-frost-gray bg-snow px-3.5 py-2.5 text-sm transition-colors hover:border-winter-blue hover:bg-ice-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue cursor-pointer"
-                >
-                  <div className="font-semibold text-ink">{city.name}</div>
-                  <div className="text-xs text-ink-muted truncate">
-                    {[city.admin1, city.country].filter(Boolean).join(', ') ||
-                      'Coordinates available'}
-                  </div>
-                </button>
-              </li>
-            ))}
+            {results.map((place) => {
+              const subtitle = [place.taluka, place.district, place.state]
+                .filter(Boolean)
+                .join(', ');
+              return (
+                <li key={place.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectLocation(place)}
+                    className="w-full text-left rounded-xl border border-frost-gray bg-snow px-3.5 py-2.5 text-sm transition-colors hover:border-winter-blue hover:bg-ice-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue cursor-pointer"
+                  >
+                    <div className="font-semibold text-ink">{place.name}</div>
+                    {subtitle && (
+                      <div className="text-xs text-ink-muted truncate">
+                        {subtitle}
+                      </div>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
+          <p className="mt-2.5 text-[11px] text-ink-muted">
+            Place search by{' '}
+            <a
+              href={OSM_ATTRIBUTION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-winter-blue hover:underline"
+            >
+              © OpenStreetMap contributors
+            </a>
+          </p>
         </div>
       )}
     </Card>

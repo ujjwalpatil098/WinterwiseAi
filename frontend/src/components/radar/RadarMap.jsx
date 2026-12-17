@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   INDIA_MAP_CENTER,
   INDIA_MAP_ZOOM,
-  OPENFREEMAP_DARK_STYLE,
+  OPENFREEMAP_LIBERTY_STYLE,
   RAINVIEWER_MAX_ZOOM,
 } from '../../config/radarConfig';
 
@@ -12,50 +12,25 @@ const RADAR_SOURCE_ID = 'rainviewer-radar-source';
 const RADAR_LAYER_ID = 'rainviewer-radar-layer';
 
 const BOUNDARY_LAYER_IDS = [
+  'boundary_3',
+  'boundary_2',
+  'boundary_disputed',
   'boundary_state',
   'boundary_country_z0-4',
   'boundary_country_z5-',
 ];
 
-function tuneBasemapStyle(map) {
+function hideAdministrativeBoundaries(map) {
   const style = map.getStyle();
   if (!style || !Array.isArray(style.layers)) return;
 
-  // Hide administrative boundary lines (OSM boundaries differ from India's official map)
   for (const layer of style.layers) {
     if (
       BOUNDARY_LAYER_IDS.includes(layer.id) ||
-      layer['source-layer'] === 'boundary'
+      layer['source-layer'] === 'boundary' ||
+      layer.id.startsWith('boundary')
     ) {
       map.setLayoutProperty(layer.id, 'visibility', 'none');
-    }
-  }
-
-  // Brighten land, water, roads, and city labels to a clear slate-blue palette
-  if (map.getLayer('background')) {
-    map.setPaintProperty('background', 'background-color', '#1E293B');
-  }
-  if (map.getLayer('water')) {
-    map.setPaintProperty('water', 'fill-color', '#0F172A');
-  }
-  if (map.getLayer('waterway')) {
-    map.setPaintProperty('waterway', 'line-color', '#1E3A5F');
-  }
-  if (map.getLayer('landcover_wood')) {
-    map.setPaintProperty('landcover_wood', 'fill-color', '#223046');
-  }
-  if (map.getLayer('landuse_park')) {
-    map.setPaintProperty('landuse_park', 'fill-color', '#24344D');
-  }
-  if (map.getLayer('landuse_residential')) {
-    map.setPaintProperty('landuse_residential', 'fill-color', '#26354D');
-  }
-
-  for (const layer of style.layers) {
-    if (layer.type === 'symbol' && layer['source-layer'] === 'place') {
-      map.setPaintProperty(layer.id, 'text-color', '#F1F5F9');
-      map.setPaintProperty(layer.id, 'text-halo-color', '#0B1F33');
-      map.setPaintProperty(layer.id, 'text-halo-width', 1.5);
     }
   }
 }
@@ -72,6 +47,7 @@ export default function RadarMap({
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markerRef = useRef(null);
+  const styleReadyRef = useRef(false);
   const onMapClickRef = useRef(onMapClick);
   const activeFrameRef = useRef(activeFrame);
   const opacityRef = useRef(opacity);
@@ -95,7 +71,7 @@ export default function RadarMap({
   }, [projection]);
 
   const applyRadarLayer = (map, frame, currentOpacity) => {
-    if (!map || !map.isStyleLoaded() || !frame?.tileUrl) return;
+    if (!map || !styleReadyRef.current || !frame?.tileUrl) return;
 
     if (map.getLayer(RADAR_LAYER_ID)) {
       map.removeLayer(RADAR_LAYER_ID);
@@ -112,9 +88,10 @@ export default function RadarMap({
       attribution: 'Radar © RainViewer',
     });
 
-    const firstPlaceLayer = map
+    // Place radar above all fills and lines, and below all text/symbol labels
+    const firstSymbolLayer = map
       .getStyle()
-      ?.layers?.find((l) => l.type === 'symbol' && l['source-layer'] === 'place');
+      ?.layers?.find((layer) => layer.type === 'symbol');
 
     map.addLayer(
       {
@@ -126,7 +103,7 @@ export default function RadarMap({
           'raster-fade-duration': 0,
         },
       },
-      firstPlaceLayer?.id
+      firstSymbolLayer?.id
     );
   };
 
@@ -135,7 +112,7 @@ export default function RadarMap({
 
     const map = new MapLibreMap({
       container: containerRef.current,
-      style: OPENFREEMAP_DARK_STYLE,
+      style: OPENFREEMAP_LIBERTY_STYLE,
       center: INDIA_MAP_CENTER,
       zoom: INDIA_MAP_ZOOM,
       attributionControl: true,
@@ -147,7 +124,8 @@ export default function RadarMap({
     );
 
     map.on('style.load', () => {
-      tuneBasemapStyle(map);
+      styleReadyRef.current = true;
+      hideAdministrativeBoundaries(map);
       map.getCanvas().style.cursor = 'crosshair';
       try {
         map.setProjection({ type: projectionRef.current });
@@ -167,7 +145,7 @@ export default function RadarMap({
     });
 
     map.on('error', (event) => {
-      if (event?.error?.message && !map.isStyleLoaded()) {
+      if (event?.error?.message && !styleReadyRef.current) {
         setMapError('Unable to load the basemap. Please check your connection.');
       }
     });
@@ -175,6 +153,7 @@ export default function RadarMap({
     mapRef.current = map;
 
     return () => {
+      styleReadyRef.current = false;
       markerRef.current?.remove();
       markerRef.current = null;
       map.remove();
@@ -184,13 +163,13 @@ export default function RadarMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded() || !activeFrame?.tileUrl) return;
+    if (!map || !styleReadyRef.current || !activeFrame?.tileUrl) return;
     applyRadarLayer(map, activeFrame, opacityRef.current);
   }, [activeFrame]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map || !styleReadyRef.current) return;
     if (map.getLayer(RADAR_LAYER_ID)) {
       map.setPaintProperty(RADAR_LAYER_ID, 'raster-opacity', opacity);
     }
@@ -198,7 +177,7 @@ export default function RadarMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map || !styleReadyRef.current) return;
     try {
       map.setProjection({ type: projection });
     } catch {
@@ -211,7 +190,7 @@ export default function RadarMap({
     if (!map || !selectedPoint) return;
 
     if (!markerRef.current) {
-      markerRef.current = new Marker({ color: '#38BDF8' })
+      markerRef.current = new Marker({ color: '#2563EB' })
         .setLngLat([selectedPoint.longitude, selectedPoint.latitude])
         .addTo(map);
     } else {
@@ -227,7 +206,7 @@ export default function RadarMap({
     if (!map || !selectedPoint || flyToTrigger === 0) return;
     map.flyTo({
       center: [selectedPoint.longitude, selectedPoint.latitude],
-      zoom: Math.max(map.getZoom(), 6),
+      zoom: Math.max(map.getZoom(), 10),
       duration: 900,
     });
   }, [flyToTrigger, selectedPoint]);
@@ -245,7 +224,7 @@ export default function RadarMap({
   }, [resetTrigger]);
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] rounded-2xl overflow-hidden border border-frost-gray bg-navy shadow-sm">
+    <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] rounded-2xl overflow-hidden border border-frost-gray bg-ice-blue/40 shadow-sm">
       <div
         ref={containerRef}
         className="w-full h-full"

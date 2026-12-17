@@ -16,8 +16,13 @@ import RadarLocationPanel from '../components/radar/RadarLocationPanel';
 import RadarMap from '../components/radar/RadarMap';
 import { OPENFREEMAP_URL, RAINVIEWER_URL } from '../config/radarConfig';
 import { DEFAULT_LOCATION, OPEN_METEO_URL } from '../config/weatherConfig';
+import {
+  OSM_ATTRIBUTION_URL,
+  reverseGeocode,
+  searchPlaces,
+} from '../services/geocodingApi';
 import { fetchRainViewerFrames } from '../services/radarApi';
-import { fetchPointRadarWeather, searchCities } from '../services/weatherApi';
+import { fetchPointRadarWeather } from '../services/weatherApi';
 
 export default function LiveRadarPage() {
   const [framesState, setFramesState] = useState({
@@ -50,6 +55,7 @@ export default function LiveRadarPage() {
 
   const searchRequestIdRef = useRef(0);
   const searchAbortRef = useRef(null);
+  const reverseAbortRef = useRef(null);
 
   const activeFramesKey = `frames-${framesRetryTick}`;
   const framesLoading = framesState.requestKey !== activeFramesKey;
@@ -139,6 +145,7 @@ export default function LiveRadarPage() {
   useEffect(() => {
     return () => {
       searchAbortRef.current?.abort();
+      reverseAbortRef.current?.abort();
     };
   }, []);
 
@@ -152,14 +159,35 @@ export default function LiveRadarPage() {
   }, []);
 
   const handleMapClick = useCallback((coords) => {
+    reverseAbortRef.current?.abort();
+    const controller = new AbortController();
+    reverseAbortRef.current = controller;
+
     setSelectedPoint({
       id: 'clicked-point',
       name: '',
-      admin1: '',
-      country: '',
+      taluka: '',
+      district: '',
+      state: '',
       latitude: coords.latitude,
       longitude: coords.longitude,
     });
+
+    reverseGeocode(coords.latitude, coords.longitude, {
+      signal: controller.signal,
+    })
+      .then((place) => {
+        if (controller.signal.aborted || !place) return;
+        setSelectedPoint({
+          ...place,
+          id: 'clicked-point',
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+        });
+      })
+      .catch(() => {
+        // Keep coordinate fallback if reverse geocoding fails
+      });
   }, []);
 
   const handleSearchSubmit = async (event) => {
@@ -177,15 +205,15 @@ export default function LiveRadarPage() {
     setHasSearched(true);
 
     try {
-      const cities = await searchCities(trimmed, { signal: controller.signal });
+      const places = await searchPlaces(trimmed, { signal: controller.signal });
       if (requestId !== searchRequestIdRef.current) return;
-      setSearchResults(cities);
+      setSearchResults(places);
     } catch (err) {
       if (err?.name === 'AbortError') return;
       if (requestId !== searchRequestIdRef.current) return;
       setSearchResults([]);
       setSearchError(
-        'Could not search Indian cities right now. Please check your connection and retry.'
+        'Could not search places in India right now. Please check your connection and retry.'
       );
     } finally {
       if (requestId === searchRequestIdRef.current) {
@@ -381,10 +409,23 @@ export default function LiveRadarPage() {
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             </span>
+            <span>
+              Search &amp; reverse geocoding by{' '}
+              <a
+                href={OSM_ATTRIBUTION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+              >
+                © OpenStreetMap contributors
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </span>
           </div>
           <p>
             Administrative boundary lines are hidden on this basemap; OpenFreeMap
-            data is not an official map of India.
+            data is not an official map of India. Weather metrics are an area
+            estimate and radar coverage is regional.
           </p>
         </div>
       </section>

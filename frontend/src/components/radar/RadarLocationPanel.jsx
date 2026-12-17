@@ -9,14 +9,19 @@ import {
   Wind,
   X,
 } from 'lucide-react';
-import { formatMetric, getWeatherInfo } from '../../utils/weatherHelpers';
+import { OSM_ATTRIBUTION_URL } from '../../services/geocodingApi';
+import {
+  formatLocationLabel,
+  formatMetric,
+  getWeatherInfo,
+} from '../../utils/weatherHelpers';
 import Button from '../Button';
 import Card from '../Card';
 
 function formatSelectedPointTitle(point) {
   if (!point) return 'No location selected';
   if (point.name) {
-    return [point.name, point.admin1, point.country].filter(Boolean).join(', ');
+    return formatLocationLabel(point);
   }
   return `Point (${point.latitude.toFixed(2)}°N, ${point.longitude.toFixed(2)}°E)`;
 }
@@ -76,7 +81,8 @@ export default function RadarLocationPanel({
             <span>{formatSelectedPointTitle(selectedPoint)}</span>
           </div>
           <p className="mt-1 text-xs text-ink-muted">
-            Search an Indian city or click anywhere on the map to inspect current conditions.
+            Search an Indian village, taluka, or city, or click the map for
+            point conditions.
           </p>
         </div>
 
@@ -84,7 +90,7 @@ export default function RadarLocationPanel({
           onSubmit={onSearchSubmit}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto"
           role="search"
-          aria-label="Search Indian city on radar"
+          aria-label="Search place in India on radar"
         >
           <div className="relative flex-1 sm:w-64">
             <Search
@@ -95,8 +101,8 @@ export default function RadarLocationPanel({
               type="search"
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
-              placeholder="Search Indian city (e.g., Mumbai)"
-              aria-label="Indian city name"
+              placeholder="Village, taluka, town or city"
+              aria-label="Indian village, town, or city name"
               className="w-full rounded-xl border border-frost-gray bg-snow pl-9 pr-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-winter-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-winter-blue/30"
             />
           </div>
@@ -128,11 +134,14 @@ export default function RadarLocationPanel({
           role="status"
           className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-frost-gray bg-snow px-3.5 py-2.5 text-sm text-ink-muted"
         >
-          <span>No matching Indian cities found.</span>
+          <span>
+            No matching place found in India. Try searching its taluka or a
+            nearby town.
+          </span>
           <button
             type="button"
             onClick={onClearSearch}
-            className="text-xs font-medium text-winter-blue hover:underline cursor-pointer"
+            className="text-xs font-medium text-winter-blue hover:underline cursor-pointer shrink-0"
           >
             Dismiss
           </button>
@@ -143,7 +152,7 @@ export default function RadarLocationPanel({
         <div className="mt-4 pb-4 border-b border-frost-gray">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              Select an Indian city
+              Select a place in India
             </span>
             <button
               type="button"
@@ -155,21 +164,39 @@ export default function RadarLocationPanel({
             </button>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {searchResults.map((city) => (
-              <li key={city.id}>
-                <button
-                  type="button"
-                  onClick={() => onSelectCity(city)}
-                  className="w-full text-left rounded-xl border border-frost-gray bg-snow px-3.5 py-2 text-sm hover:border-winter-blue hover:bg-ice-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue cursor-pointer"
-                >
-                  <div className="font-semibold text-ink">{city.name}</div>
-                  <div className="text-xs text-ink-muted truncate">
-                    {[city.admin1, city.country].filter(Boolean).join(', ')}
-                  </div>
-                </button>
-              </li>
-            ))}
+            {searchResults.map((place) => {
+              const subtitle = [place.taluka, place.district, place.state]
+                .filter(Boolean)
+                .join(', ');
+              return (
+                <li key={place.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectCity(place)}
+                    className="w-full text-left rounded-xl border border-frost-gray bg-snow px-3.5 py-2 text-sm hover:border-winter-blue hover:bg-ice-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue cursor-pointer"
+                  >
+                    <div className="font-semibold text-ink">{place.name}</div>
+                    {subtitle && (
+                      <div className="text-xs text-ink-muted truncate">
+                        {subtitle}
+                      </div>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
+          <p className="mt-2.5 text-[11px] text-ink-muted">
+            Place search by{' '}
+            <a
+              href={OSM_ATTRIBUTION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-winter-blue hover:underline"
+            >
+              © OpenStreetMap contributors
+            </a>
+          </p>
         </div>
       )}
 
@@ -201,8 +228,10 @@ export default function RadarLocationPanel({
 
         {!pointLoading && !pointError && pointWeather && (
           <div className="space-y-3">
-            <div className="text-xs font-medium text-ink-muted">
+            <div className="text-xs text-ink-muted">
               Condition: <span className="font-semibold text-ink">{condition.label}</span>
+              <span className="mx-2 text-frost-gray">|</span>
+              <span>Weather is an area estimate and radar is regional.</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {metrics.map((metric) => {
