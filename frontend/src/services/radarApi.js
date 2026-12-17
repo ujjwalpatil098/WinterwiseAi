@@ -40,3 +40,12 @@ export function formatIstFrameTime(unixSeconds) {
   }).format(date);
   return `${formatted} IST`;
 }
+
+export function formatRelativeMinutesAgo(unixSeconds, nowMs = Date.now()) {
+  if (typeof unixSeconds !== 'number' || Number.isNaN(unixSeconds)) {
+    return '';
+  }
+  const diffMin = Math.max(0, Math.round((nowMs - unixSeconds * 1000) / 60000));
+  if (diffMin < 1) return 'Just now';
+  return `${diffMin} min ago`;
+}

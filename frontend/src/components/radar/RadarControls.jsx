@@ -1,6 +1,9 @@
 import { Pause, Play } from 'lucide-react';
 import { RADAR_LEGEND_ITEMS } from '../../config/radarConfig';
-import { formatIstFrameTime } from '../../services/radarApi';
+import {
+  formatIstFrameTime,
+  formatRelativeMinutesAgo,
+} from '../../services/radarApi';
 import Button from '../Button';
 import Card from '../Card';
 
@@ -40,12 +43,20 @@ export default function RadarControls({
             )}
           </Button>
 
-          <div className="min-w-[140px]">
+          <div className="min-w-[180px]">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Radar Frame (IST)
             </div>
             <div className="text-sm font-bold text-ink">
               {formatIstFrameTime(activeFrame?.time)}
+              {activeFrame?.time && (
+                <span className="ml-2 text-xs font-medium text-winter-blue">
+                  ({formatRelativeMinutesAgo(activeFrame.time)})
+                </span>
+              )}
+            </div>
+            <div className="text-[11px] font-medium text-ink-muted">
+              Past radar, not a forecast
             </div>
           </div>
         </div>

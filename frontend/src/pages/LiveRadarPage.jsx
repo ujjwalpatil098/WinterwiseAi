@@ -421,11 +421,13 @@ export default function LiveRadarPage() {
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             </span>
+            <span>Boundaries: LGD via India Geodata (not an official map)</span>
           </div>
           <p>
-            Administrative boundary lines are hidden on this basemap; OpenFreeMap
-            data is not an official map of India. Weather metrics are an area
-            estimate and radar coverage is regional.
+            Administrative boundary lines from the basemap are hidden; LGD
+            area boundaries are provided for regional orientation and are not an
+            official map of India. Weather metrics are an area estimate and
+            radar coverage is regional.
           </p>
         </div>
       </section>
