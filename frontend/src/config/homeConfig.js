@@ -36,14 +36,14 @@ export const EXPLORE_FEATURES = [
     description: 'Everyday winter layering, comfort, and seasonal routines.',
     path: '/lifestyle',
     icon: Sparkles,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Wellness',
     description: 'Cold-weather hydration, skin care, and air-quality habits.',
     path: '/wellness',
     icon: HeartPulse,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'Travel',
