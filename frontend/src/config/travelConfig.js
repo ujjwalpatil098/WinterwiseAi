@@ -172,7 +172,13 @@ export const TRAVEL_DESTINATIONS = [
     attractions: ['Arthur’s Seat', 'Venna Lake', 'Pratapgad Fort'],
     activities: ['Valley viewpoints', 'Boating', 'Strawberry farm visit'],
     officialTourism: null,
-    photo: null,
+    photo: {
+      src: '/travel/mahabaleshwar.jpg',
+      author: 'Capt. Anupam Prabhakara',
+      license: 'CC BY-SA 4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Mahabaleshwar_hill.jpg',
+    },
   },
   {
     id: 'jaisalmer',

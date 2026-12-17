@@ -80,5 +80,15 @@
                    "sizeKb":  274.5,
                    "author":  "Rajeev Rajagopalan from Bangalore, India",
                    "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg/960px-1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
-               }
+               },
+    "mahabaleshwar":  {
+                          "license":  "CC BY-SA 4.0",
+                          "title":  "File:Mahabaleshwar hill.jpg",
+                          "width":  640,
+                          "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Mahabaleshwar_hill.jpg",
+                          "height":  480,
+                          "sizeKb":  39.6,
+                          "author":  "Capt. Anupam Prabhakara",
+                          "thumburl":  "https://upload.wikimedia.org/wikipedia/commons/e/e8/Mahabaleshwar_hill.jpg"
+                      }
 }
