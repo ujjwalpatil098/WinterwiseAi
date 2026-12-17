@@ -40,7 +40,13 @@ export const TRAVEL_DESTINATIONS = [
       name: 'Himachal Tourism',
       url: 'https://himachaltourism.gov.in/',
     },
-    photo: null,
+    photo: {
+      src: '/travel/manali.jpg',
+      author: 'Shubhanshu at English Wikipedia',
+      license: 'Public domain',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg',
+    },
   },
   {
     id: 'shimla',
@@ -142,7 +148,13 @@ export const TRAVEL_DESTINATIONS = [
       name: 'J&K Tourism',
       url: 'https://tourism.jk.gov.in/',
     },
-    photo: null,
+    photo: {
+      src: '/travel/srinagar.jpg',
+      author: 'Slyronit',
+      license: 'CC BY-SA 4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Boat_on_Dal_Lake,_Srinagar.jpg',
+    },
   },
   {
     id: 'mahabaleshwar',
@@ -208,7 +220,13 @@ export const TRAVEL_DESTINATIONS = [
       name: 'Goa Tourism',
       url: 'https://goatourism.gov.in/',
     },
-    photo: null,
+    photo: {
+      src: '/travel/goa.jpg',
+      author: 'Niranjan Ramamurthy',
+      license: 'CC BY-SA 4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Beach_shack_at_sunset,_Palolem,_Goa.jpg',
+    },
   },
   {
     id: 'munnar',
@@ -229,7 +247,13 @@ export const TRAVEL_DESTINATIONS = [
       name: 'Kerala Tourism',
       url: 'https://www.keralatourism.org/',
     },
-    photo: null,
+    photo: {
+      src: '/travel/munnar.jpg',
+      author: 'Rajeev Rajagopalan from Bangalore, India',
+      license: 'CC BY 2.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg',
+    },
   },
   {
     id: 'darjeeling',
@@ -250,7 +274,13 @@ export const TRAVEL_DESTINATIONS = [
       name: 'West Bengal Tourism',
       url: 'https://wbtourism.gov.in/',
     },
-    photo: null,
+    photo: {
+      src: '/travel/darjeeling.jpg',
+      author: 'Vyacheslav Argenberg',
+      license: 'CC BY 4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Darjeeling_Himalayan_Railway,_Mountain_railways_of_India.jpg',
+    },
   },
 ];
 

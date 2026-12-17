@@ -1,4 +1,14 @@
 {
+    "darjeeling":  {
+                       "license":  "CC BY 4.0",
+                       "title":  "File:Darjeeling, India, Darjeeling Himalayan Railway, Mountain railways of India.jpg",
+                       "width":  640,
+                       "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Darjeeling_Himalayan_Railway,_Mountain_railways_of_India.jpg",
+                       "height":  427,
+                       "sizeKb":  97.3,
+                       "author":  "Vyacheslav Argenberg",
+                       "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Darjeeling%2C_India%2C_Darjeeling_Himalayan_Railway%2C_Mountain_railways_of_India.jpg/960px-Darjeeling%2C_India%2C_Darjeeling_Himalayan_Railway%2C_Mountain_railways_of_India.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+                   },
     "auli":  {
                  "sizeKb":  99,
                  "author":  "Siddhant Garg",
@@ -15,13 +25,15 @@
                       "title":  "File:Corner Battlements Jaisalmer Fort Dec14 DSC 6282.jpg",
                       "license":  "CC BY-SA 4.0"
                   },
-    "shimla":  {
-                   "sizeKb":  279.3,
-                   "author":  "Virusism",
-                   "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Christ_Church_-_The_Ridge_Shimla.jpg/960px-Christ_Church_-_The_Ridge_Shimla.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail",
-                   "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Christ_Church_-_The_Ridge_Shimla.jpg",
-                   "title":  "File:Christ Church - The Ridge Shimla.jpg",
-                   "license":  "CC BY-SA 4.0"
+    "manali":  {
+                   "license":  "Public domain",
+                   "title":  "File:A view of solang valley on the way to rohtang pass.jpg",
+                   "width":  640,
+                   "sourceUrl":  "https://commons.wikimedia.org/wiki/File:A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg",
+                   "height":  480,
+                   "sizeKb":  146.9,
+                   "author":  "Shubhanshu at English Wikipedia",
+                   "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg/960px-A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
                },
     "gulmarg":  {
                     "sizeKb":  129.5,
@@ -30,5 +42,43 @@
                     "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Gondola_down_to_Gulmarg.jpg",
                     "title":  "File:Gondola down to Gulmarg.jpg",
                     "license":  "CC BY-SA 4.0"
-                }
+                },
+    "srinagar":  {
+                     "license":  "CC BY-SA 4.0",
+                     "title":  "File:Boat on Dal Lake, Srinagar.jpg",
+                     "width":  640,
+                     "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Boat_on_Dal_Lake,_Srinagar.jpg",
+                     "height":  480,
+                     "sizeKb":  118.3,
+                     "author":  "Slyronit",
+                     "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Boat_on_Dal_Lake%2C_Srinagar.jpg/960px-Boat_on_Dal_Lake%2C_Srinagar.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+                 },
+    "shimla":  {
+                   "sizeKb":  279.3,
+                   "author":  "Virusism",
+                   "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Christ_Church_-_The_Ridge_Shimla.jpg/960px-Christ_Church_-_The_Ridge_Shimla.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail",
+                   "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Christ_Church_-_The_Ridge_Shimla.jpg",
+                   "title":  "File:Christ Church - The Ridge Shimla.jpg",
+                   "license":  "CC BY-SA 4.0"
+               },
+    "goa":  {
+                "license":  "CC BY-SA 4.0",
+                "title":  "File:Beach shack at sunset, Palolem, Goa.jpg",
+                "width":  640,
+                "sourceUrl":  "https://commons.wikimedia.org/wiki/File:Beach_shack_at_sunset,_Palolem,_Goa.jpg",
+                "height":  427,
+                "sizeKb":  85.3,
+                "author":  "Niranjan Ramamurthy",
+                "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Beach_shack_at_sunset%2C_Palolem%2C_Goa.jpg/960px-Beach_shack_at_sunset%2C_Palolem%2C_Goa.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+            },
+    "munnar":  {
+                   "license":  "CC BY 2.0",
+                   "title":  "File:1 aerial view of Munnar Tea Gardens Kerala India 2016.jpg",
+                   "width":  640,
+                   "sourceUrl":  "https://commons.wikimedia.org/wiki/File:1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg",
+                   "height":  507,
+                   "sizeKb":  274.5,
+                   "author":  "Rajeev Rajagopalan from Bangalore, India",
+                   "thumburl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg/960px-1_aerial_view_of_Munnar_Tea_Gardens_Kerala_India_2016.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+               }
 }
