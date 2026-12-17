@@ -154,6 +154,30 @@ export function buildLifestyleGuidance(weather) {
     { id: 'life-entry-mat', label: 'Keep entrance mat and umbrella ready', category: 'Home Preparation' },
   ];
 
+  if (tempBand === 'cold') {
+    checklist.push({
+      id: 'life-warm-socks',
+      label: 'Keep warm woollen socks and cap ready for cold mornings',
+      category: 'Cold Weather',
+    });
+  }
+
+  if (isDryAir) {
+    checklist.push({
+      id: 'life-humidify',
+      label: 'Place a shallow bowl of water in heated rooms for dry air',
+      category: 'Dry Air Comfort',
+    });
+  }
+
+  if (isRainy) {
+    checklist.push({
+      id: 'life-raincheck',
+      label: 'Set up a drying spot for wet umbrellas and raincoats',
+      category: 'Rain Readiness',
+    });
+  }
+
   return {
     summaryBadge: BAND_LABELS[tempBand],
     isDryAir,

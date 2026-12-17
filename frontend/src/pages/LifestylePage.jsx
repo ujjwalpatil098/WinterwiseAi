@@ -12,6 +12,7 @@ import {
 import Button from '../components/Button';
 import Card from '../components/Card';
 import PageHeader from '../components/PageHeader';
+import CartoonScene from '../components/illustrations/CartoonScene';
 import WinterIllustration from '../components/illustrations/WinterIllustration';
 import LocationSearchBar from '../components/weather/LocationSearchBar';
 import {
@@ -456,7 +457,7 @@ export default function LifestylePage() {
                 </div>
               )}
 
-              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {guidance.checklist.map((item) => {
                   const checked = Boolean(checkedMap[item.id]);
                   return (
@@ -465,40 +466,41 @@ export default function LifestylePage() {
                         type="button"
                         onClick={() => handleToggleItem(item.id)}
                         aria-pressed={checked}
-                        className={`w-full flex items-start gap-3 rounded-xl border p-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
+                        className={`w-full h-full flex flex-col justify-between rounded-2xl border p-4 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
                           checked
                             ? 'border-winter-blue/50 bg-ice-blue/40'
                             : 'border-frost-gray bg-snow hover:bg-ice-blue/20'
                         }`}
                       >
-                        {checked ? (
-                          <CheckSquare
-                            className="h-5 w-5 shrink-0 text-winter-blue mt-0.5"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <Square
-                            className="h-5 w-5 shrink-0 text-ink-muted mt-0.5"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <WinterIllustration
-                          itemKey={item.id}
-                          decorative
-                          className="w-8 h-8 shrink-0"
+                        <CartoonScene
+                          sceneKey={item.id}
+                          className="w-full h-32 mb-3"
                         />
-                        <div className="min-w-0">
-                          <div
-                            className={`text-sm font-medium ${
-                              checked
-                                ? 'line-through text-ink-muted'
-                                : 'text-ink'
-                            }`}
-                          >
-                            {item.label}
-                          </div>
-                          <div className="text-[11px] text-ink-muted mt-0.5">
-                            {item.category}
+                        <div className="flex items-start gap-2.5">
+                          {checked ? (
+                            <CheckSquare
+                              className="h-5 w-5 shrink-0 text-winter-blue mt-0.5"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Square
+                              className="h-5 w-5 shrink-0 text-ink-muted mt-0.5"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <div className="min-w-0">
+                            <div
+                              className={`text-sm font-medium ${
+                                checked
+                                  ? 'line-through text-ink-muted'
+                                  : 'text-ink'
+                              }`}
+                            >
+                              {item.label}
+                            </div>
+                            <div className="text-[11px] text-ink-muted mt-0.5">
+                              {item.category}
+                            </div>
                           </div>
                         </div>
                       </button>
