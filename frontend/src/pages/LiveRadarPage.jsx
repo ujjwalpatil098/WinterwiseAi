@@ -343,43 +343,49 @@ export default function LiveRadarPage() {
           onClearSearch={handleClearSearch}
         />
 
-        <div className="pt-2 text-xs text-ink-muted flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span>
-            Basemap by{' '}
-            <a
-              href={OPENFREEMAP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
-            >
-              OpenFreeMap
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </span>
-          <span>
-            Radar tiles by{' '}
-            <a
-              href={RAINVIEWER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
-            >
-              RainViewer
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </span>
-          <span>
-            Point weather by{' '}
-            <a
-              href={OPEN_METEO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
-            >
-              Open-Meteo
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </span>
+        <div className="pt-2 text-xs text-ink-muted space-y-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span>
+              Basemap by{' '}
+              <a
+                href={OPENFREEMAP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+              >
+                OpenFreeMap
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </span>
+            <span>
+              Radar tiles by{' '}
+              <a
+                href={RAINVIEWER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+              >
+                RainViewer
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </span>
+            <span>
+              Point weather by{' '}
+              <a
+                href={OPEN_METEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+              >
+                Open-Meteo
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </span>
+          </div>
+          <p>
+            Administrative boundary lines are hidden on this basemap; OpenFreeMap
+            data is not an official map of India.
+          </p>
         </div>
       </section>
     </>

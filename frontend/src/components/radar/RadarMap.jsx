@@ -11,6 +11,55 @@ import {
 const RADAR_SOURCE_ID = 'rainviewer-radar-source';
 const RADAR_LAYER_ID = 'rainviewer-radar-layer';
 
+const BOUNDARY_LAYER_IDS = [
+  'boundary_state',
+  'boundary_country_z0-4',
+  'boundary_country_z5-',
+];
+
+function tuneBasemapStyle(map) {
+  const style = map.getStyle();
+  if (!style || !Array.isArray(style.layers)) return;
+
+  // Hide administrative boundary lines (OSM boundaries differ from India's official map)
+  for (const layer of style.layers) {
+    if (
+      BOUNDARY_LAYER_IDS.includes(layer.id) ||
+      layer['source-layer'] === 'boundary'
+    ) {
+      map.setLayoutProperty(layer.id, 'visibility', 'none');
+    }
+  }
+
+  // Brighten land, water, roads, and city labels to a clear slate-blue palette
+  if (map.getLayer('background')) {
+    map.setPaintProperty('background', 'background-color', '#1E293B');
+  }
+  if (map.getLayer('water')) {
+    map.setPaintProperty('water', 'fill-color', '#0F172A');
+  }
+  if (map.getLayer('waterway')) {
+    map.setPaintProperty('waterway', 'line-color', '#1E3A5F');
+  }
+  if (map.getLayer('landcover_wood')) {
+    map.setPaintProperty('landcover_wood', 'fill-color', '#223046');
+  }
+  if (map.getLayer('landuse_park')) {
+    map.setPaintProperty('landuse_park', 'fill-color', '#24344D');
+  }
+  if (map.getLayer('landuse_residential')) {
+    map.setPaintProperty('landuse_residential', 'fill-color', '#26354D');
+  }
+
+  for (const layer of style.layers) {
+    if (layer.type === 'symbol' && layer['source-layer'] === 'place') {
+      map.setPaintProperty(layer.id, 'text-color', '#F1F5F9');
+      map.setPaintProperty(layer.id, 'text-halo-color', '#0B1F33');
+      map.setPaintProperty(layer.id, 'text-halo-width', 1.5);
+    }
+  }
+}
+
 export default function RadarMap({
   activeFrame,
   opacity,
@@ -63,15 +112,22 @@ export default function RadarMap({
       attribution: 'Radar © RainViewer',
     });
 
-    map.addLayer({
-      id: RADAR_LAYER_ID,
-      type: 'raster',
-      source: RADAR_SOURCE_ID,
-      paint: {
-        'raster-opacity': currentOpacity,
-        'raster-fade-duration': 0,
+    const firstPlaceLayer = map
+      .getStyle()
+      ?.layers?.find((l) => l.type === 'symbol' && l['source-layer'] === 'place');
+
+    map.addLayer(
+      {
+        id: RADAR_LAYER_ID,
+        type: 'raster',
+        source: RADAR_SOURCE_ID,
+        paint: {
+          'raster-opacity': currentOpacity,
+          'raster-fade-duration': 0,
+        },
       },
-    });
+      firstPlaceLayer?.id
+    );
   };
 
   useEffect(() => {
@@ -91,6 +147,8 @@ export default function RadarMap({
     );
 
     map.on('style.load', () => {
+      tuneBasemapStyle(map);
+      map.getCanvas().style.cursor = 'crosshair';
       try {
         map.setProjection({ type: projectionRef.current });
       } catch {
