@@ -302,8 +302,12 @@ export function recommendDestinations({
   tempPref,
 }) {
   const dayOption = TRIP_DAY_OPTIONS.find((d) => d.id === dayBucket) ?? null;
+  const pool =
+    interest === 'all'
+      ? destinations
+      : destinations.filter((d) => d.interest === interest);
 
-  const scored = destinations.map((dest) => {
+  const scored = pool.map((dest) => {
     const live = weatherById[dest.id];
     const temp = live?.temperature;
     let score = 0;

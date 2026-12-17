@@ -50,7 +50,7 @@ export default function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ice-blue/70">
           <p>© {CURRENT_YEAR} WinterWise AI. All rights reserved.</p>
-          <p>Stage 1 Foundation — Built for Indian Winters</p>
+          <p>Built for Indian Winters</p>
         </div>
       </div>
     </footer>

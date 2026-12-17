@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  LngLatBounds,
   Map as MapLibreMap,
   Marker,
   NavigationControl,
@@ -47,21 +48,40 @@ function hideBasemapBoundaries(map) {
   }
 }
 
+function fitAllDestinations(map, destinations, duration = 0) {
+  if (!map || !Array.isArray(destinations) || destinations.length === 0) return;
+  const bounds = new LngLatBounds();
+  for (const dest of destinations) {
+    bounds.extend([dest.longitude, dest.latitude]);
+  }
+  map.fitBounds(bounds, {
+    padding: { top: 48, bottom: 48, left: 48, right: 48 },
+    maxZoom: 6,
+    duration,
+  });
+}
+
 export default function TravelMap({
   destinations,
   activeDestinationId,
   onSelectDestination,
+  resetTrigger = 0,
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markersRef = useRef(new Map());
   const onSelectRef = useRef(onSelectDestination);
+  const destinationsRef = useRef(destinations);
   const [mapLoading, setMapLoading] = useState(true);
   const [mapError, setMapError] = useState(null);
 
   useEffect(() => {
     onSelectRef.current = onSelectDestination;
   }, [onSelectDestination]);
+
+  useEffect(() => {
+    destinationsRef.current = destinations;
+  }, [destinations]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return undefined;
@@ -80,6 +100,7 @@ export default function TravelMap({
     map.on('style.load', async () => {
       setMapLoading(false);
       hideBasemapBoundaries(map);
+      fitAllDestinations(map, destinationsRef.current, 0);
 
       try {
         const res = await fetch(BOUNDARY_FILES.states.url, { method: 'HEAD' });
@@ -156,6 +177,12 @@ export default function TravelMap({
       markersRef.current.set(dest.id, marker);
     }
   }, [destinations, activeDestinationId]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || resetTrigger === 0) return;
+    fitAllDestinations(map, destinationsRef.current, 700);
+  }, [resetTrigger]);
 
   return (
     <div className="relative w-full h-[320px] sm:h-[380px] rounded-2xl overflow-hidden border border-frost-gray bg-ice-blue/40 shadow-sm">

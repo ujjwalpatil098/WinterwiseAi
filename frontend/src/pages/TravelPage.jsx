@@ -54,6 +54,7 @@ export default function TravelPage() {
   const [detailRetryTick, setDetailRetryTick] = useState(0);
 
   const [compareIds, setCompareIds] = useState([]);
+  const [mapResetTrigger, setMapResetTrigger] = useState(0);
 
   const activeWeatherKey = `travel-${retryTick}`;
   const weatherLoading = weatherState.requestKey !== activeWeatherKey;
@@ -180,6 +181,7 @@ export default function TravelPage() {
     setInterest('all');
     setDayBucket('medium');
     setTempPref('any');
+    setMapResetTrigger((prev) => prev + 1);
   }, []);
 
   return (
@@ -383,6 +385,7 @@ export default function TravelPage() {
               destinations={filteredDestinations}
               activeDestinationId={activeDestination?.id ?? null}
               onSelectDestination={setActiveDestination}
+              resetTrigger={mapResetTrigger}
             />
           </Suspense>
         </div>
