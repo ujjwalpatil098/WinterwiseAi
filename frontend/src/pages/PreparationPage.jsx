@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   AlertTriangle,
   CheckSquare,
@@ -50,8 +51,14 @@ function readCheckedMapFromStorage() {
 }
 
 export default function PreparationPage() {
-  const [selectedLocation, setSelectedLocation] = useState(DEFAULT_LOCATION);
-  const [days, setDays] = useState(4);
+  const routerLocation = useLocation();
+  const passedDestination = routerLocation.state?.destination;
+  const [selectedLocation, setSelectedLocation] = useState(
+    () => passedDestination || DEFAULT_LOCATION
+  );
+  const [days, setDays] = useState(
+    () => passedDestination?.recommendedDays || 4
+  );
   const [activity, setActivity] = useState('sightseeing');
 
   const [forecastState, setForecastState] = useState({

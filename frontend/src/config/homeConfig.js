@@ -50,7 +50,7 @@ export const EXPLORE_FEATURES = [
     description: 'Hill-station road conditions, fog advisories, and trip planning.',
     path: '/travel',
     icon: Compass,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'AI Assistant',

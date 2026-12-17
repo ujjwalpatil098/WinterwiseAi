@@ -15,6 +15,7 @@ import WellnessPage from './pages/WellnessPage';
 import WinterWeatherPage from './pages/WinterWeatherPage';
 
 const LiveRadarPage = lazy(() => import('./pages/LiveRadarPage'));
+const TravelPage = lazy(() => import('./pages/TravelPage'));
 
 function RadarFallback() {
   return (
@@ -56,6 +57,12 @@ export default function App() {
             element = <LifestylePage />;
           } else if (page.path === '/wellness') {
             element = <WellnessPage />;
+          } else if (page.path === '/travel') {
+            element = (
+              <Suspense fallback={<RadarFallback />}>
+                <TravelPage />
+              </Suspense>
+            );
           } else if (page.path === '/assistant') {
             element = <AssistantPage />;
           } else if (page.path === '/radar') {
