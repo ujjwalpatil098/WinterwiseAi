@@ -5,6 +5,7 @@ import Card from './components/Card';
 import Layout from './components/Layout';
 import PlaceholderPage from './components/PlaceholderPage';
 import { PAGES } from './config/pages';
+import AssistantPage from './pages/AssistantPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import PreparationPage from './pages/PreparationPage';
@@ -48,6 +49,8 @@ export default function App() {
             element = <WinterWeatherPage />;
           } else if (page.path === '/preparation') {
             element = <PreparationPage />;
+          } else if (page.path === '/assistant') {
+            element = <AssistantPage />;
           } else if (page.path === '/radar') {
             element = (
               <Suspense fallback={<RadarFallback />}>

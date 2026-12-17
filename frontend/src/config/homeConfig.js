@@ -57,7 +57,7 @@ export const EXPLORE_FEATURES = [
     description: 'Ask winter packing, weather, and travel questions in one place.',
     path: '/assistant',
     icon: Bot,
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     title: 'My Account',

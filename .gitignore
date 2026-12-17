@@ -17,3 +17,7 @@ pnpm-debug.log*
 # Editor / OS
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
