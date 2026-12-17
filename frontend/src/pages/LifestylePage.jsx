@@ -5,6 +5,7 @@ import {
   ExternalLink,
   RefreshCw,
   RotateCcw,
+  Snowflake,
   Sparkles,
   Square,
 } from 'lucide-react';
@@ -345,28 +346,83 @@ export default function LifestylePage() {
               </div>
             </Card>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {guidance.sections.map((section) => (
-                <Card key={section.id}>
-                  <div className="flex items-center gap-3">
-                    <WinterIllustration itemKey={section.id} className="w-10 h-10 shrink-0" />
-                    <h3 className="text-base sm:text-lg font-bold text-ink">
-                      {section.title}
-                    </h3>
+            {/* Infographic Home Preparation: numbered snowflake badges */}
+            {guidance.sections
+              .filter((section) => section.id === 'home-prep')
+              .map((homePrep) => (
+                <Card key={homePrep.id}>
+                  <div className="flex items-center gap-3 mb-5">
+                    <WinterIllustration
+                      itemKey={homePrep.id}
+                      className="w-11 h-11 shrink-0"
+                    />
+                    <div>
+                      <h2 className="text-lg sm:text-xl font-bold text-ink">
+                        {homePrep.title}
+                      </h2>
+                      <p className="text-xs text-ink-muted">
+                        Step-by-step home readiness based on local weather
+                      </p>
+                    </div>
                   </div>
-                  <ul className="mt-3 space-y-2.5 text-sm text-ink-muted leading-relaxed">
-                    {section.items.map((tip) => (
-                      <li key={tip} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-winter-blue"
-                        />
-                        <span>{tip}</span>
+
+                  <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {homePrep.items.map((tip, idx) => (
+                      <li
+                        key={tip}
+                        className="flex items-start gap-3.5 rounded-2xl border border-frost-gray bg-snow p-4"
+                      >
+                        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-winter-blue text-ink-light font-bold text-sm shadow-xs">
+                          <Snowflake
+                            className="absolute inset-0 m-auto h-8 w-8 text-white/20"
+                            aria-hidden="true"
+                          />
+                          <span className="relative z-10">{idx + 1}</span>
+                        </span>
+                        <p className="text-sm text-ink leading-relaxed">{tip}</p>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 </Card>
               ))}
+
+            {/* Infographic rounded blue tiles for Indoor Comfort, Daily Routine, Seasonal Activities, Energy Saving */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {guidance.sections
+                .filter((section) => section.id !== 'home-prep')
+                .map((section) => (
+                  <div
+                    key={section.id}
+                    className="rounded-3xl border border-winter-blue/25 bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] p-6 shadow-sm"
+                  >
+                    <div className="flex items-center gap-4">
+                      <WinterIllustration
+                        itemKey={section.id}
+                        className="w-16 h-16 shrink-0"
+                      />
+                      <div>
+                        <h3 className="text-lg font-bold text-ink">
+                          {section.title}
+                        </h3>
+                        <p className="text-xs font-medium text-navy/80">
+                          {guidance.summaryBadge}
+                        </p>
+                      </div>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 text-sm text-ink leading-relaxed">
+                      {section.items.map((tip) => (
+                        <li key={tip} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-winter-blue"
+                          />
+                          <span>{tip}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
             </div>
 
             <Card>
@@ -454,13 +510,13 @@ export default function LifestylePage() {
           </>
         )}
 
-        <div className="pt-2 text-xs text-ink-muted">
+        <div className="pt-2 text-xs text-ice-blue">
           Weather data provided by{' '}
           <a
             href={OPEN_METEO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
           >
             Open-Meteo
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -470,7 +526,7 @@ export default function LifestylePage() {
             href={OSM_ATTRIBUTION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
           >
             © OpenStreetMap contributors
             <ExternalLink className="h-3 w-3" aria-hidden="true" />

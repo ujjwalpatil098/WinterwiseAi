@@ -1,10 +1,13 @@
-const FLAKES = Array.from({ length: 28 }, (_, index) => {
-  const left = ((index * 37 + 7) % 96) + 2;
-  const size = 4 + (index % 4) * 2;
-  const duration = 9 + (index % 6) * 2.2;
-  const delay = -((index * 1.7) % 12);
-  const drift = index % 2 === 0 ? `${14 + (index % 5) * 4}px` : `-${14 + (index % 5) * 4}px`;
-  const mobileHidden = index >= 12;
+const FLAKES = Array.from({ length: 36 }, (_, index) => {
+  const left = ((index * 31 + 5) % 96) + 2;
+  const size = 3 + (index % 5) * 1.6;
+  const duration = 7.5 + (index % 7) * 1.8;
+  const delay = -((index * 1.3) % 14);
+  const drift =
+    index % 2 === 0
+      ? `${16 + (index % 4) * 6}px`
+      : `-${16 + (index % 4) * 6}px`;
+  const mobileHidden = index >= 14;
 
   return {
     id: index,
@@ -23,12 +26,12 @@ export default function Snowfall({ enabled }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
     >
       {FLAKES.map((flake) => (
         <span
           key={flake.id}
-          className={`winterwise-snowflake absolute top-0 rounded-full bg-white ${
+          className={`winterwise-snowflake absolute -top-4 rounded-full bg-white ${
             flake.mobileHidden ? 'hidden sm:block' : ''
           }`}
           style={{
@@ -38,7 +41,7 @@ export default function Snowfall({ enabled }) {
             animationDuration: flake.duration,
             animationDelay: flake.delay,
             '--snow-drift': flake.drift,
-            boxShadow: '0 0 6px rgba(11, 31, 51, 0.25)',
+            boxShadow: '0 0 8px rgba(255, 255, 255, 0.75)',
           }}
         />
       ))}

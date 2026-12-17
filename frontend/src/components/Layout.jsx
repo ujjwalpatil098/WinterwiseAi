@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Footer from './Footer';
 import Navbar from './Navbar';
 import Snowfall from './Snowfall';
+import WinterNightBackground from './WinterNightBackground';
 
 export default function Layout({ children }) {
   const location = useLocation();
@@ -30,13 +31,16 @@ export default function Layout({ children }) {
   const showSnow = snowEnabled && !reducedMotion && !isRadarRoute;
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-gradient-to-b from-[#BAE6FD] via-[#E0F2FE] to-[#F8FAFC] text-ink">
+    <div className="relative min-h-screen flex flex-col text-ink">
+      <WinterNightBackground />
       <Snowfall enabled={showSnow} />
-      <Navbar
-        snowEnabled={snowEnabled && !reducedMotion}
-        onToggleSnow={() => setSnowEnabled((prev) => !prev)}
-        reducedMotion={reducedMotion}
-      />
+      <div className="relative z-20">
+        <Navbar
+          snowEnabled={snowEnabled && !reducedMotion}
+          onToggleSnow={() => setSnowEnabled((prev) => !prev)}
+          reducedMotion={reducedMotion}
+        />
+      </div>
       <main id="main-content" className="relative z-10 flex-1">
         {children}
       </main>

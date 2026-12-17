@@ -18,11 +18,11 @@ export default function WinterAcrossIndia({
         <div>
           <h2
             id="winter-across-india-heading"
-            className="text-xl sm:text-2xl font-bold text-ink"
+            className="text-xl sm:text-2xl font-bold text-ink-light"
           >
             Winter across India
           </h2>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-ice-blue">
             Select any city to view its full forecast, hourly outlook, and cold advisory.
           </p>
         </div>

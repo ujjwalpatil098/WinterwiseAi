@@ -300,7 +300,7 @@ export default function WinterWeatherPage() {
         {showOutsideIndiaNotice && (
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-2xl border border-cyan/50 bg-ice-blue/60 px-4 py-3 text-sm text-navy"
+            className="flex items-start gap-2.5 rounded-2xl border border-cyan/50 bg-ice-blue px-4 py-3 text-sm text-navy shadow-sm"
           >
             <Info className="h-4 w-4 shrink-0 mt-0.5 text-winter-blue" aria-hidden="true" />
             <span>
@@ -379,14 +379,14 @@ export default function WinterWeatherPage() {
           selectedCityName={selectedLocation.name}
         />
 
-        <div className="pt-2 text-xs text-ink-muted flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-2 text-xs text-ice-blue flex flex-wrap items-center justify-between gap-2">
           <span>
             Weather data provided by{' '}
             <a
               href={OPEN_METEO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue rounded"
+              className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan rounded"
             >
               Open-Meteo
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -396,7 +396,7 @@ export default function WinterWeatherPage() {
               href={OSM_ATTRIBUTION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue rounded"
+              className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan rounded"
             >
               © OpenStreetMap contributors
               <ExternalLink className="h-3 w-3" aria-hidden="true" />

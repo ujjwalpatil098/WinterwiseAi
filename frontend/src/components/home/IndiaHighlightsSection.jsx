@@ -79,14 +79,14 @@ export default function IndiaHighlightsSection({
     <section aria-labelledby="home-india-heading" className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <h2 id="home-india-heading" className="text-xl sm:text-2xl font-bold text-ink">
+          <h2 id="home-india-heading" className="text-xl sm:text-2xl font-bold text-ink-light">
             Winter across India
           </h2>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-ice-blue">
             Live snapshot of the 4 coldest and 2 warmest cities from our all-India network.
           </p>
         </div>
-        <Button to="/weather" variant="outline" size="sm">
+        <Button to="/weather" variant="outline" size="sm" className="bg-white/95 hover:bg-white">
           View all 13 cities
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
@@ -134,8 +134,8 @@ export default function IndiaHighlightsSection({
       {!loading && !error && (coldest.length > 0 || warmest.length > 0) && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy">
-              <Snowflake className="h-3.5 w-3.5 text-winter-blue" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ice-blue">
+              <Snowflake className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
               4 Coldest Cities
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -151,7 +151,7 @@ export default function IndiaHighlightsSection({
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ice-blue">
               <Flame className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
               2 Warmest Cities
             </div>

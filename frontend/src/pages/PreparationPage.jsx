@@ -405,7 +405,7 @@ export default function PreparationPage() {
             {days > plan.coveredDaysCount && (
               <div
                 role="status"
-                className="flex items-start gap-2.5 rounded-2xl border border-amber/50 bg-amber/15 px-4 py-3 text-sm text-ink"
+                className="flex items-start gap-2.5 rounded-2xl border border-amber bg-white/95 px-4 py-3 text-sm text-ink shadow-sm"
               >
                 <AlertTriangle
                   className="h-4 w-4 shrink-0 mt-0.5 text-ink"
@@ -589,13 +589,13 @@ export default function PreparationPage() {
           </>
         )}
 
-        <div className="pt-2 text-xs text-ink-muted">
+        <div className="pt-2 text-xs text-ice-blue">
           Forecast data provided by{' '}
           <a
             href={OPEN_METEO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
           >
             Open-Meteo
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -605,7 +605,7 @@ export default function PreparationPage() {
             href={OSM_ATTRIBUTION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
           >
             © OpenStreetMap contributors
             <ExternalLink className="h-3 w-3" aria-hidden="true" />

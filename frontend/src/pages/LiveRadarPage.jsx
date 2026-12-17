@@ -254,6 +254,7 @@ export default function LiveRadarPage() {
               type="button"
               variant={projection === 'globe' ? 'primary' : 'outline'}
               size="sm"
+              className={projection === 'globe' ? '' : 'bg-white/95 hover:bg-white'}
               onClick={() =>
                 setProjection((prev) => (prev === 'mercator' ? 'globe' : 'mercator'))
               }
@@ -275,6 +276,7 @@ export default function LiveRadarPage() {
               type="button"
               variant="outline"
               size="sm"
+              className="bg-white/95 hover:bg-white"
               onClick={() => setResetTrigger((prev) => prev + 1)}
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -282,9 +284,9 @@ export default function LiveRadarPage() {
             </Button>
           </div>
 
-          <div className="text-xs text-ink-muted">
+          <div className="text-xs text-ice-blue">
             Projection:{' '}
-            <span className="font-semibold text-ink">
+            <span className="font-semibold text-ink-light">
               {projection === 'globe' ? 'Globe' : 'Flat (Mercator)'}
             </span>
           </div>
@@ -371,7 +373,7 @@ export default function LiveRadarPage() {
           onClearSearch={handleClearSearch}
         />
 
-        <div className="pt-2 text-xs text-ink-muted space-y-1">
+        <div className="pt-2 text-xs text-ice-blue space-y-1">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>
               Basemap by{' '}
@@ -379,7 +381,7 @@ export default function LiveRadarPage() {
                 href={OPENFREEMAP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
               >
                 OpenFreeMap
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -391,7 +393,7 @@ export default function LiveRadarPage() {
                 href={RAINVIEWER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
               >
                 RainViewer
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -403,7 +405,7 @@ export default function LiveRadarPage() {
                 href={OPEN_METEO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
               >
                 Open-Meteo
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -415,7 +417,7 @@ export default function LiveRadarPage() {
                 href={OSM_ATTRIBUTION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
               >
                 © OpenStreetMap contributors
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />

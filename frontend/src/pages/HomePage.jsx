@@ -212,17 +212,17 @@ export default function HomePage() {
             <div>
               <h2
                 id="todays-conditions-heading"
-                className="text-xl sm:text-2xl font-bold text-ink"
+                className="text-xl sm:text-2xl font-bold text-ink-light"
               >
                 Today&apos;s conditions
               </h2>
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-                <span className="inline-flex items-center gap-1.5 font-medium text-navy">
-                  <MapPin className="h-4 w-4 text-winter-blue" aria-hidden="true" />
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ice-blue">
+                <span className="inline-flex items-center gap-1.5 font-medium text-ink-light">
+                  <MapPin className="h-4 w-4 text-cyan" aria-hidden="true" />
                   {formatLocationLabel(selectedLocation)}
                 </span>
                 {selectedLocation.id === DEFAULT_LOCATION.id && (
-                  <span className="inline-flex items-center rounded-full bg-ice-blue px-2.5 py-0.5 text-xs font-medium text-navy">
+                  <span className="inline-flex items-center rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-xs font-medium text-ink-light">
                     Default
                   </span>
                 )}
@@ -236,6 +236,7 @@ export default function HomePage() {
                 size="sm"
                 onClick={handleUseMyLocation}
                 disabled={locating}
+                className="bg-white/95 hover:bg-white"
               >
                 <LocateFixed className="h-4 w-4" aria-hidden="true" />
                 {locating ? 'Locating...' : 'Use my location'}
@@ -250,7 +251,7 @@ export default function HomePage() {
           {locationNotice && (
             <div
               role="status"
-              className="rounded-xl border border-amber/40 bg-amber/15 px-3.5 py-2.5 text-xs sm:text-sm text-ink"
+              className="rounded-xl border border-amber bg-white/95 px-3.5 py-2.5 text-xs sm:text-sm text-ink shadow-sm"
             >
               {locationNotice}
             </div>
@@ -259,7 +260,7 @@ export default function HomePage() {
           {showOutsideIndiaNotice && (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-2xl border border-cyan/50 bg-ice-blue/60 px-4 py-3 text-sm text-navy"
+              className="flex items-start gap-2.5 rounded-2xl border border-cyan/50 bg-ice-blue px-4 py-3 text-sm text-navy shadow-sm"
             >
               <Info
                 className="h-4 w-4 shrink-0 mt-0.5 text-winter-blue"
@@ -336,11 +337,11 @@ export default function HomePage() {
           <div>
             <h2
               id="explore-winterwise-heading"
-              className="text-xl sm:text-2xl font-bold text-ink"
+              className="text-xl sm:text-2xl font-bold text-ink-light"
             >
               Explore WinterWise
             </h2>
-            <p className="text-sm text-ink-muted">
+            <p className="text-sm text-ice-blue">
               Tools and seasonal guides built for winter across India.
             </p>
           </div>
@@ -407,13 +408,13 @@ export default function HomePage() {
           </Card>
         </section>
 
-        <div className="pt-2 text-xs text-ink-muted">
+        <div className="pt-2 text-xs text-ice-blue">
           Weather data provided by{' '}
           <a
             href={OPEN_METEO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue rounded"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan rounded"
           >
             Open-Meteo
             <ExternalLink className="h-3 w-3" aria-hidden="true" />

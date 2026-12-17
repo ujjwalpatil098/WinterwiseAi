@@ -3,7 +3,7 @@ import Button from '../Button';
 
 export default function HomeHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-navy via-navy to-winter-blue text-ink-light">
+    <section className="relative overflow-hidden bg-gradient-to-br from-navy/80 via-navy/65 to-winter-blue/70 border-b border-white/15 text-ink-light">
       {/* Subtle decorative winter SVG/CSS shapes */}
       <div
         aria-hidden="true"

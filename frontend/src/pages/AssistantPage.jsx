@@ -499,13 +499,13 @@ export default function AssistantPage() {
           </form>
         </Card>
 
-        <div className="pt-2 text-xs text-ink-muted">
+        <div className="pt-2 text-xs text-ice-blue">
           Weather context provided by{' '}
           <a
             href={OPEN_METEO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
           >
             Open-Meteo
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -515,7 +515,7 @@ export default function AssistantPage() {
             href={OSM_ATTRIBUTION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-winter-blue hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-cyan hover:text-white hover:underline"
           >
             © OpenStreetMap contributors
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
