@@ -5,6 +5,7 @@ import Card from './components/Card';
 import Layout from './components/Layout';
 import PlaceholderPage from './components/PlaceholderPage';
 import { PAGES } from './config/pages';
+import AboutPage from './pages/AboutPage';
 import AssistantPage from './pages/AssistantPage';
 import CharacterPreviewPage from './pages/CharacterPreviewPage';
 import HomePage from './pages/HomePage';
@@ -49,6 +50,8 @@ export default function App() {
           );
           if (page.path === '/') {
             element = <HomePage />;
+          } else if (page.path === '/about') {
+            element = <AboutPage />;
           } else if (page.path === '/weather') {
             element = <WinterWeatherPage />;
           } else if (page.path === '/preparation') {

@@ -322,10 +322,13 @@ export default function TravelMap({
     });
   }, [resetTrigger]);
 
-  const previewDestination = useMemo(
-    () => destinations.find((d) => d.id === previewId) ?? null,
-    [destinations, previewId]
-  );
+  const previewDestination = useMemo(() => {
+    if (!previewId) return null;
+    const found = destinations.find((d) => d.id === previewId) ?? null;
+    if (!found) return null;
+    if (hasActiveFilter && !matchedIds.includes(found.id)) return null;
+    return found;
+  }, [destinations, previewId, hasActiveFilter, matchedIds]);
 
   const previewWeather = previewDestination
     ? weatherById?.[previewDestination.id]
