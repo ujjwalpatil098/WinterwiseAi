@@ -14,6 +14,7 @@ import {
 import Button from '../components/Button';
 import Card from '../components/Card';
 import PageHeader from '../components/PageHeader';
+import WinterIllustration from '../components/illustrations/WinterIllustration';
 import LocationSearchBar from '../components/weather/LocationSearchBar';
 import {
   ACTIVITY_OPTIONS,
@@ -456,14 +457,17 @@ export default function PreparationPage() {
                   {plan.layers.map((layer) => (
                     <li
                       key={layer.id}
-                      className="rounded-xl border border-frost-gray bg-snow p-3.5"
+                      className="flex items-start gap-3.5 rounded-xl border border-frost-gray bg-snow p-3.5"
                     >
-                      <div className="text-sm font-bold text-ink">
-                        {layer.title}
+                      <WinterIllustration itemKey={layer.id} className="w-11 h-11 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-ink">
+                          {layer.title}
+                        </div>
+                        <p className="mt-1 text-xs sm:text-sm text-ink-muted">
+                          {layer.detail}
+                        </p>
                       </div>
-                      <p className="mt-1 text-xs sm:text-sm text-ink-muted">
-                        {layer.detail}
-                      </p>
                     </li>
                   ))}
                 </ul>
@@ -483,14 +487,17 @@ export default function PreparationPage() {
                   {plan.essentials.map((item) => (
                     <li
                       key={item.id}
-                      className="rounded-xl border border-frost-gray bg-snow p-3.5"
+                      className="flex items-start gap-3.5 rounded-xl border border-frost-gray bg-snow p-3.5"
                     >
-                      <div className="text-sm font-bold text-ink">
-                        {item.title}
+                      <WinterIllustration itemKey={item.id} className="w-11 h-11 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-ink">
+                          {item.title}
+                        </div>
+                        <p className="mt-1 text-xs sm:text-sm text-ink-muted">
+                          {item.detail}
+                        </p>
                       </div>
-                      <p className="mt-1 text-xs sm:text-sm text-ink-muted">
-                        {item.detail}
-                      </p>
                     </li>
                   ))}
                 </ul>
@@ -554,6 +561,11 @@ export default function PreparationPage() {
                             aria-hidden="true"
                           />
                         )}
+                        <WinterIllustration
+                          itemKey={item.id}
+                          decorative
+                          className="w-8 h-8 shrink-0"
+                        />
                         <div className="min-w-0">
                           <div
                             className={`text-sm font-medium ${

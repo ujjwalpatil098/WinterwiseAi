@@ -3,7 +3,11 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Snowflake, User, LogIn, X } from 'lucide-react';
 import { ACCOUNT_NAV_LINKS, PRIMARY_NAV_LINKS } from '../config/navigation';
 
-export default function Navbar() {
+export default function Navbar({
+  snowEnabled = true,
+  onToggleSnow,
+  reducedMotion = false,
+}) {
   const [openPathname, setOpenPathname] = useState(null);
   const location = useLocation();
   const menuOpen = openPathname === location.pathname;
@@ -66,6 +70,23 @@ export default function Navbar() {
           </div>
 
           <div className="hidden xl:flex items-center gap-2 shrink-0">
+            {onToggleSnow && !reducedMotion && (
+              <button
+                type="button"
+                onClick={onToggleSnow}
+                aria-pressed={snowEnabled}
+                aria-label={snowEnabled ? 'Turn snowfall off' : 'Turn snowfall on'}
+                title={snowEnabled ? 'Snowfall: On' : 'Snowfall: Off'}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
+                  snowEnabled
+                    ? 'border-winter-blue/40 bg-ice-blue text-navy'
+                    : 'border-frost-gray bg-snow text-ink-muted hover:text-ink'
+                }`}
+              >
+                <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
+              </button>
+            )}
             <NavLink
               to="/login"
               className={({ isActive }) =>
@@ -94,24 +115,42 @@ export default function Navbar() {
             </NavLink>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              setOpenPathname((prev) =>
-                prev === location.pathname ? null : location.pathname
-              )
-            }
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="xl:hidden inline-flex items-center justify-center rounded-xl p-2 text-ink-muted hover:bg-ice-blue/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue transition-colors"
-          >
-            {menuOpen ? (
-              <X className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <Menu className="h-6 w-6" aria-hidden="true" />
+          <div className="xl:hidden flex items-center gap-1.5">
+            {onToggleSnow && !reducedMotion && (
+              <button
+                type="button"
+                onClick={onToggleSnow}
+                aria-pressed={snowEnabled}
+                aria-label={snowEnabled ? 'Turn snowfall off' : 'Turn snowfall on'}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
+                  snowEnabled
+                    ? 'border-winter-blue/40 bg-ice-blue text-navy'
+                    : 'border-frost-gray bg-snow text-ink-muted'
+                }`}
+              >
+                <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{snowEnabled ? 'Snow' : 'Off'}</span>
+              </button>
             )}
-          </button>
+            <button
+              type="button"
+              onClick={() =>
+                setOpenPathname((prev) =>
+                  prev === location.pathname ? null : location.pathname
+                )
+              }
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex items-center justify-center rounded-xl p-2 text-ink-muted hover:bg-ice-blue/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue transition-colors"
+            >
+              {menuOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (

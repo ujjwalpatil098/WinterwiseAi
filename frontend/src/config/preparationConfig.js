@@ -90,6 +90,14 @@ export function buildPreparationPlan({ daily10, days, activity }) {
     );
   }
 
+  if (isValidNumber(minTemp) && minTemp <= 14) {
+    layers.push({
+      id: 'layer-woollen-socks',
+      title: 'Warm Woollen Socks',
+      detail: 'Keeps feet insulated during cool or cold mornings and nights.',
+    });
+  }
+
   if (isValidNumber(tempSwing) && tempSwing >= 10) {
     layers.push({
       id: 'layer-convertible',

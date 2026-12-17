@@ -14,6 +14,7 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import HomeHero from '../components/home/HomeHero';
 import IndiaHighlightsSection from '../components/home/IndiaHighlightsSection';
+import WinterIllustration from '../components/illustrations/WinterIllustration';
 import CurrentWeatherCard from '../components/weather/CurrentWeatherCard';
 import WinterImpactSummaryCard from '../components/weather/WinterImpactSummaryCard';
 import { EXPLORE_FEATURES, getWinterTipOfTheDay } from '../config/homeConfig';
@@ -346,7 +347,6 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {EXPLORE_FEATURES.map((feature) => {
-              const FeatureIcon = feature.icon;
               return (
                 <Link
                   key={feature.path}
@@ -355,9 +355,7 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ice-blue text-winter-blue">
-                        <FeatureIcon className="h-5 w-5" aria-hidden="true" />
-                      </span>
+                      <WinterIllustration itemKey={feature.path} className="w-11 h-11 shrink-0" />
                       {feature.comingSoon && (
                         <span className="inline-flex items-center rounded-full bg-cyan/25 px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                           Coming soon

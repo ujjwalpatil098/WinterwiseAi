@@ -11,6 +11,7 @@ import {
 import Button from '../components/Button';
 import Card from '../components/Card';
 import PageHeader from '../components/PageHeader';
+import WinterIllustration from '../components/illustrations/WinterIllustration';
 import LocationSearchBar from '../components/weather/LocationSearchBar';
 import {
   LIFESTYLE_STORAGE_KEY,
@@ -347,9 +348,12 @@ export default function LifestylePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {guidance.sections.map((section) => (
                 <Card key={section.id}>
-                  <h3 className="text-base sm:text-lg font-bold text-ink">
-                    {section.title}
-                  </h3>
+                  <div className="flex items-center gap-3">
+                    <WinterIllustration itemKey={section.id} className="w-10 h-10 shrink-0" />
+                    <h3 className="text-base sm:text-lg font-bold text-ink">
+                      {section.title}
+                    </h3>
+                  </div>
                   <ul className="mt-3 space-y-2.5 text-sm text-ink-muted leading-relaxed">
                     {section.items.map((tip) => (
                       <li key={tip} className="flex items-start gap-2">
@@ -422,6 +426,11 @@ export default function LifestylePage() {
                             aria-hidden="true"
                           />
                         )}
+                        <WinterIllustration
+                          itemKey={item.id}
+                          decorative
+                          className="w-8 h-8 shrink-0"
+                        />
                         <div className="min-w-0">
                           <div
                             className={`text-sm font-medium ${

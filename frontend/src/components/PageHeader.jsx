@@ -1,10 +1,10 @@
 export default function PageHeader({ title, description, badge, icon: Icon }) {
   return (
-    <section className="bg-gradient-to-b from-ice-blue/50 to-snow border-b border-frost-gray/80">
+    <section className="bg-white/60 backdrop-blur-sm border-b border-white/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="max-w-3xl">
           {badge && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-blue px-3 py-1 text-xs font-semibold tracking-wide text-navy mb-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-frost-gray px-3 py-1 text-xs font-semibold tracking-wide text-navy mb-4 shadow-xs">
               {badge}
             </span>
           )}

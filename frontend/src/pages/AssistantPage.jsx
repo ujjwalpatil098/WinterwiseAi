@@ -5,11 +5,11 @@ import {
   ExternalLink,
   RefreshCw,
   Send,
-  Sparkles,
 } from 'lucide-react';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import PageHeader from '../components/PageHeader';
+import WinterIllustration from '../components/illustrations/WinterIllustration';
 import LocationSearchBar from '../components/weather/LocationSearchBar';
 import { DEFAULT_LOCATION, OPEN_METEO_URL } from '../config/weatherConfig';
 import {
@@ -355,17 +355,30 @@ export default function AssistantPage() {
               Suggested Prompts
             </h2>
             <div className="mt-2.5 flex flex-wrap gap-2">
-              {SUGGESTED_PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => submitPrompt(prompt)}
-                  disabled={sending || weatherLoading}
-                  className="rounded-xl border border-frost-gray bg-snow px-3 py-1.5 text-xs sm:text-sm font-medium text-ink hover:border-winter-blue hover:bg-ice-blue/40 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {prompt}
-                </button>
-              ))}
+              {SUGGESTED_PROMPTS.map((prompt, idx) => {
+                const promptKeys = [
+                  'prompt-wear',
+                  'prompt-rain',
+                  'prompt-pack',
+                  'prompt-travel',
+                ];
+                return (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => submitPrompt(prompt)}
+                    disabled={sending || weatherLoading}
+                    className="inline-flex items-center gap-2 rounded-xl border border-frost-gray bg-snow px-3 py-1.5 text-left text-xs sm:text-sm font-medium text-ink hover:border-winter-blue hover:bg-ice-blue/40 transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <WinterIllustration
+                      itemKey={promptKeys[idx]}
+                      decorative
+                      className="w-6 h-6 shrink-0"
+                    />
+                    <span>{prompt}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -375,9 +388,9 @@ export default function AssistantPage() {
           >
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 text-center text-ink-muted">
-                <Sparkles
-                  className="h-7 w-7 text-winter-blue mb-2"
-                  aria-hidden="true"
+                <WinterIllustration
+                  itemKey="assistant-empty"
+                  className="w-12 h-12 mb-3"
                 />
                 <p className="text-sm font-medium text-ink">
                   Ask a winter question for {selectedLocation.name}
