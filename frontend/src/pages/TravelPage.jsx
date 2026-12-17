@@ -5,6 +5,7 @@ import {
   CloudOff,
   Compass,
   ExternalLink,
+  LocateFixed,
   MapPin,
   Plus,
   RefreshCw,
@@ -22,6 +23,7 @@ import {
   TRAVEL_DESTINATIONS,
   TRAVEL_INTERESTS,
   TRIP_DAY_OPTIONS,
+  haversineKm,
   recommendDestinations,
 } from '../config/travelConfig';
 import { OPEN_METEO_URL } from '../config/weatherConfig';
@@ -55,6 +57,9 @@ export default function TravelPage() {
 
   const [compareIds, setCompareIds] = useState([]);
   const [mapResetTrigger, setMapResetTrigger] = useState(0);
+  const [userLocation, setUserLocation] = useState(null);
+  const [locating, setLocating] = useState(false);
+  const [locationNotice, setLocationNotice] = useState(null);
 
   const activeWeatherKey = `travel-${retryTick}`;
   const weatherLoading = weatherState.requestKey !== activeWeatherKey;
@@ -183,6 +188,43 @@ export default function TravelPage() {
     setTempPref('any');
     setMapResetTrigger((prev) => prev + 1);
   }, []);
+
+  const handleDistanceFromMe = useCallback(() => {
+    if (!navigator.geolocation) {
+      setLocationNotice(
+        'Geolocation is not supported by your browser. Distances cannot be calculated.'
+      );
+      return;
+    }
+
+    setLocating(true);
+    setLocationNotice(null);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocating(false);
+        setUserLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        });
+      },
+      (geoError) => {
+        setLocating(false);
+        setLocationNotice(
+          geoError.code === geoError.PERMISSION_DENIED
+            ? 'Location permission was denied. Map and destinations continue to work normally.'
+            : 'Unable to determine your location right now. Map and destinations continue to work normally.'
+        );
+      },
+      { enableHighAccuracy: false, timeout: 10000 }
+    );
+  }, []);
+
+  const matchedIds = useMemo(
+    () => recommendations.map((r) => r.destination.id),
+    [recommendations]
+  );
+  const hasActiveFilter = interest !== 'all' || tempPref !== 'any';
 
   return (
     <>
@@ -362,15 +404,50 @@ export default function TravelPage() {
         )}
 
         {/* Interactive India Destination Map (lazy-loaded) */}
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-bold text-ink-light">
-              Destination Map
-            </h2>
-            <span className="text-xs text-ice-blue">
-              Tap a pin or card to inspect details
-            </span>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-ink-light">
+                Destination Map
+              </h2>
+              <p className="text-xs text-ice-blue">
+                Tap or hover a pin to preview photo, temperature, and quick actions
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleDistanceFromMe}
+                disabled={locating}
+                className="bg-white/95 hover:bg-white"
+              >
+                <LocateFixed className="h-4 w-4" aria-hidden="true" />
+                {locating ? 'Locating...' : 'Distance from me'}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setMapResetTrigger((prev) => prev + 1)}
+                className="bg-white/95 hover:bg-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Fit all pins
+              </Button>
+            </div>
           </div>
+
+          {locationNotice && (
+            <div
+              role="status"
+              className="rounded-xl border border-amber bg-white/95 px-3.5 py-2.5 text-xs sm:text-sm text-ink shadow-sm"
+            >
+              {locationNotice}
+            </div>
+          )}
+
           <Suspense
             fallback={
               <Card>
@@ -382,9 +459,15 @@ export default function TravelPage() {
             }
           >
             <TravelMap
-              destinations={filteredDestinations}
+              destinations={TRAVEL_DESTINATIONS}
+              weatherById={weatherById}
               activeDestinationId={activeDestination?.id ?? null}
+              matchedIds={matchedIds}
+              hasActiveFilter={hasActiveFilter}
+              compareIds={compareIds}
+              userLocation={userLocation}
               onSelectDestination={setActiveDestination}
+              onToggleCompare={handleToggleCompare}
               resetTrigger={mapResetTrigger}
             />
           </Suspense>
@@ -458,6 +541,20 @@ export default function TravelPage() {
                         <span className="rounded-full bg-snow border border-frost-gray px-2.5 py-0.5 text-ink-muted">
                           {condition}
                         </span>
+                        {userLocation && (
+                          <span className="rounded-full bg-amber/25 px-2.5 py-0.5 text-ink font-semibold">
+                            ~
+                            {Math.round(
+                              haversineKm(
+                                userLocation.latitude,
+                                userLocation.longitude,
+                                dest.latitude,
+                                dest.longitude
+                              )
+                            ).toLocaleString('en-IN')}{' '}
+                            km straight-line
+                          </span>
+                        )}
                       </div>
                     </div>
                   </button>

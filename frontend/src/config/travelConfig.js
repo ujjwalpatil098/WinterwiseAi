@@ -361,3 +361,43 @@ export function recommendDestinations({
 
   return scored.sort((a, b) => b.score - a.score).slice(0, 3);
 }
+
+/**
+ * Straight-line (Haversine) distance in kilometres between two coordinates.
+ */
+export function haversineKm(lat1, lon1, lat2, lon2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export const TRAVEL_TEMP_LEGEND = [
+  { label: '≤ 5°C', bg: '#0B1F33', text: '#F8FAFC' },
+  { label: '6–15°C', bg: '#2563EB', text: '#F8FAFC' },
+  { label: '16–24°C', bg: '#38BDF8', text: '#0F172A' },
+  { label: '> 24°C', bg: '#F59E0B', text: '#0F172A' },
+];
+
+export function getTemperaturePinStyle(temp) {
+  if (!isValidNumber(temp)) {
+    return { bg: '#E2E8F0', text: '#0F172A', border: '#94A3B8' };
+  }
+  if (temp <= 5) {
+    return { bg: '#0B1F33', text: '#F8FAFC', border: '#38BDF8' };
+  }
+  if (temp <= 15) {
+    return { bg: '#2563EB', text: '#F8FAFC', border: '#DBEAFE' };
+  }
+  if (temp <= 24) {
+    return { bg: '#38BDF8', text: '#0F172A', border: '#0B1F33' };
+  }
+  return { bg: '#F59E0B', text: '#0F172A', border: '#0B1F33' };
+}
