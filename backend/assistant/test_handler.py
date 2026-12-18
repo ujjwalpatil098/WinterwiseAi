@@ -36,7 +36,7 @@ class TestAssistantLambdaHandler(unittest.TestCase):
             "https://winterwise.example.com",
         )
 
-    def test_valid_request_calls_bedrock_converse(self):
+    def test_valid_request_with_rich_context_calls_bedrock_converse(self):
         mock_client = MagicMock()
         mock_client.converse.return_value = {
             "output": {
@@ -52,7 +52,15 @@ class TestAssistantLambdaHandler(unittest.TestCase):
                 "history": [{"role": "user", "content": "Hi"}],
                 "page": "/assistant",
                 "location": {"name": "Nashik", "country": "India"},
-                "weather": {"current": {"temperature": 22}},
+                "weather": {
+                    "current": {"temperature": 22},
+                    "today": {"tempMin": 14, "tempMax": 27},
+                    "hourlySummary": {"minTempC": 14, "maxTempC": 27, "peakRainProbPct": 5},
+                    "sevenDaySummary": [
+                        {"day": "Today", "minTempC": 14, "maxTempC": 27, "rainProbMaxPct": 5}
+                    ],
+                },
+                "preferences": {"temperatureUnit": "C"},
             }
         )
 
@@ -70,6 +78,12 @@ class TestAssistantLambdaHandler(unittest.TestCase):
         self.assertEqual(
             call_kwargs["inferenceConfig"]["maxTokens"], handler.MAX_OUTPUT_TOKENS
         )
+        system_text = call_kwargs["system"][0]["text"]
+        self.assertIn("112", system_text)
+        self.assertIn("untrusted data", system_text)
+        user_payload_text = call_kwargs["messages"][-1]["content"][0]["text"]
+        self.assertIn("hourlySummary", user_payload_text)
+        self.assertIn("sevenDaySummary", user_payload_text)
 
     def test_rejects_empty_message(self):
         resp = handler.lambda_handler(self._make_event({"message": "   "}), None)
@@ -80,6 +94,16 @@ class TestAssistantLambdaHandler(unittest.TestCase):
     def test_rejects_oversized_message(self):
         resp = handler.lambda_handler(
             self._make_event({"message": "a" * (handler.MAX_MESSAGE_CHARS + 1)}),
+            None,
+        )
+        self.assertEqual(resp["statusCode"], 400)
+        body = json.loads(resp["body"])
+        self.assertEqual(body["error"]["code"], "INVALID_INPUT")
+
+    def test_rejects_oversized_payload(self):
+        huge_weather = {"current": {"note": "x" * handler.MAX_PAYLOAD_BYTES}}
+        resp = handler.lambda_handler(
+            self._make_event({"message": "Hello", "weather": huge_weather}),
             None,
         )
         self.assertEqual(resp["statusCode"], 400)

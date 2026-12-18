@@ -56,6 +56,8 @@ Also attach `AWSLambdaBasicExecutionRole` for Lambda CloudWatch logging.
 
 ## 5. Deployment Steps
 
+> **Note:** When `backend/assistant/handler.py` is updated (including system prompt or context updates), re-zip and redeploy the Lambda function for the changes to take effect on AWS.
+
 1. Zip `handler.py`:
    ```bash
    cd backend/assistant
