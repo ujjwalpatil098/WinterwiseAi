@@ -64,7 +64,7 @@ export const EXPLORE_FEATURES = [
     description: 'Save your preferred Indian cities and winter alert settings.',
     path: '/account',
     icon: User,
-    comingSoon: true,
+    comingSoon: false,
   },
 ];
 

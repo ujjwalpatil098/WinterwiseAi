@@ -4,12 +4,15 @@ import { RefreshCw } from 'lucide-react';
 import Card from './components/Card';
 import Layout from './components/Layout';
 import PlaceholderPage from './components/PlaceholderPage';
+import ProtectedRoute from './components/ProtectedRoute';
 import { PAGES } from './config/pages';
 import AboutPage from './pages/AboutPage';
+import AccountPage from './pages/AccountPage';
 import AssistantPage from './pages/AssistantPage';
 import CharacterPreviewPage from './pages/CharacterPreviewPage';
 import HomePage from './pages/HomePage';
 import LifestylePage from './pages/LifestylePage';
+import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PreparationPage from './pages/PreparationPage';
 import WellnessPage from './pages/WellnessPage';
@@ -68,6 +71,14 @@ export default function App() {
             );
           } else if (page.path === '/assistant') {
             element = <AssistantPage />;
+          } else if (page.path === '/login') {
+            element = <LoginPage />;
+          } else if (page.path === '/account') {
+            element = (
+              <ProtectedRoute>
+                <AccountPage />
+              </ProtectedRoute>
+            );
           } else if (page.path === '/radar') {
             element = (
               <Suspense fallback={<RadarFallback />}>

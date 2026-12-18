@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Snowflake, User, LogIn, X } from 'lucide-react';
-import { ACCOUNT_NAV_LINKS, PRIMARY_NAV_LINKS } from '../config/navigation';
+import { Menu, Snowflake, User, LogIn, LogOut, X } from 'lucide-react';
+import { PRIMARY_NAV_LINKS } from '../config/navigation';
+import { useAuth } from '../context/useAuth';
 
 export default function Navbar({
   snowEnabled = true,
@@ -11,6 +12,7 @@ export default function Navbar({
   const [openPathname, setOpenPathname] = useState(null);
   const location = useLocation();
   const menuOpen = openPathname === location.pathname;
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -87,19 +89,30 @@ export default function Navbar({
                 <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
               </button>
             )}
-            <NavLink
-              to="/login"
-              className={({ isActive }) =>
-                `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-sm font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
-                  isActive
-                    ? 'bg-ice-blue text-winter-blue font-semibold'
-                    : 'text-ink-muted hover:text-ink hover:bg-ice-blue/40'
-                }`
-              }
-            >
-              <LogIn className="h-4 w-4" aria-hidden="true" />
-              Login
-            </NavLink>
+            {user ? (
+              <button
+                type="button"
+                onClick={logout}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-sm font-medium text-ink-muted hover:text-ink hover:bg-ice-blue/40 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Logout
+              </button>
+            ) : (
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-sm font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
+                    isActive
+                      ? 'bg-ice-blue text-winter-blue font-semibold'
+                      : 'text-ink-muted hover:text-ink hover:bg-ice-blue/40'
+                  }`
+                }
+              >
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                Login
+              </NavLink>
+            )}
             <NavLink
               to="/account"
               className={({ isActive }) =>
@@ -178,25 +191,43 @@ export default function Navbar({
             </div>
 
             <div className="pt-3 border-t border-frost-gray flex flex-col sm:flex-row gap-2">
-              {ACCOUNT_NAV_LINKS.map((item) => (
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenPathname(null);
+                    logout();
+                  }}
+                  className="flex-1 text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-frost-gray text-ink hover:bg-ice-blue/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue"
+                >
+                  Logout
+                </button>
+              ) : (
                 <NavLink
-                  key={item.path}
-                  to={item.path}
+                  to="/login"
                   className={({ isActive }) =>
                     `flex-1 text-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
-                      item.path === '/account'
-                        ? isActive
-                          ? 'bg-navy text-ink-light'
-                          : 'bg-winter-blue text-ink-light hover:bg-winter-blue/90'
-                        : isActive
-                          ? 'bg-ice-blue text-winter-blue font-semibold'
-                          : 'border border-frost-gray text-ink hover:bg-ice-blue/40'
+                      isActive
+                        ? 'bg-ice-blue text-winter-blue font-semibold'
+                        : 'border border-frost-gray text-ink hover:bg-ice-blue/40'
                     }`
                   }
                 >
-                  {item.label}
+                  Login / Sign Up
                 </NavLink>
-              ))}
+              )}
+              <NavLink
+                to="/account"
+                className={({ isActive }) =>
+                  `flex-1 text-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-winter-blue ${
+                    isActive
+                      ? 'bg-navy text-ink-light'
+                      : 'bg-winter-blue text-ink-light hover:bg-winter-blue/90'
+                  }`
+                }
+              >
+                My Account
+              </NavLink>
             </div>
           </div>
         )}
