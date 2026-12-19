@@ -102,16 +102,13 @@ export default function AccountPage() {
     };
   }, []);
 
-  const persistUpdate = useCallback(async (updater, message = 'Changes saved.') => {
+const persistUpdate = useCallback(async (updater, message = 'Changes saved.') => {
     setSaving(true);
     setSaveMessage('');
     setError('');
     try {
-      let nextData = null;
-      setAccount((prev) => {
-        nextData = typeof updater === 'function' ? updater(prev) : updater;
-        return nextData;
-      });
+      const nextData = typeof updater === 'function' ? updater(account) : updater;
+      setAccount(nextData);
       const res = await saveAccountData(nextData);
       setAccount(res.data);
       setSaveMessage(message);
@@ -120,7 +117,7 @@ export default function AccountPage() {
     } finally {
       setSaving(false);
     }
-  }, []);
+  }, [account]);
 
   const handleSearchSubmit = async (event) => {
     event?.preventDefault();
