@@ -1,3 +1,7 @@
 {
-  "spa_fallback": "/index.html"
+  "name": "winterwise",
+  "routes": {
+    "/radar": { "to": "/index.html" },
+    "/account": { "to": "/index.html" }
+  }
 }
