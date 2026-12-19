@@ -1,6 +1,8 @@
 import json
 import logging
 import os
+import urllib.error
+import urllib.request
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -11,6 +13,15 @@ MAX_HISTORY_TURNS = 10
 MAX_HISTORY_ITEM_CHARS = 500
 MAX_CONTEXT_CHARS = 4500
 MAX_OUTPUT_TOKENS = 350
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
+# Groq free-tier limits are per model, so a second model doubles the daily allowance.
+DEFAULT_FALLBACK_MODEL = "openai/gpt-oss-120b"
+# Only the latest chat messages are sent to the AI, to save free-tier tokens.
+MAX_HISTORY_SENT = 4
+GROQ_TIMEOUT_SECONDS = 12
+# GPT-OSS models "think" first and those tokens count toward the limit, so allow extra room.
+GROQ_MAX_COMPLETION_TOKENS = 1024
 
 SYSTEM_PROMPT = (
     "You are WinterWise AI, a warm, concise winter weather, clothing, and safety "
@@ -30,10 +41,52 @@ SYSTEM_PROMPT = (
 )
 
 
-def get_bedrock_client(region_name):
-    import boto3
+class AssistantRateLimited(Exception):
+    """Raised when the AI provider answers HTTP 429 (free-tier limit reached)."""
 
-    return boto3.client("bedrock-runtime", region_name=region_name)
+
+def _call_groq(api_key, model_id, messages):
+    """Send the chat to Groq (OpenAI-compatible API) and return the reply text."""
+    chat = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for m in messages:
+        text = "".join(
+            block.get("text", "") for block in m["content"] if isinstance(block, dict)
+        )
+        chat.append({"role": m["role"], "content": text})
+
+    payload = {
+        "model": model_id,
+        "messages": chat,
+        "max_completion_tokens": GROQ_MAX_COMPLETION_TOKENS,
+        "temperature": 0.4,
+    }
+    if model_id.startswith("openai/gpt-oss"):
+        payload["reasoning_effort"] = "low"
+    body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        GROQ_URL,
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            # A custom User-Agent avoids Cloudflare blocking Python's default one.
+            "User-Agent": "WinterWiseAI/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=GROQ_TIMEOUT_SECONDS) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            raise AssistantRateLimited() from exc
+        raise
+
+    choices = data.get("choices") or []
+    if not choices:
+        return ""
+    content = (choices[0].get("message") or {}).get("content")
+    return content.strip() if isinstance(content, str) else ""
 
 
 def _cors_headers(allowed_origin):
@@ -121,7 +174,7 @@ def _build_bounded_context(payload):
         else None,
     }
 
-    context_text = json.dumps(context_summary, ensure_ascii=False)
+    context_text = json.dumps(context_summary, ensure_ascii=False, separators=(",", ":"))
     if len(context_text) > MAX_CONTEXT_CHARS:
         context_text = context_text[:MAX_CONTEXT_CHARS] + "...(truncated)"
     return context_text
@@ -174,8 +227,12 @@ def _validate_and_build_messages(payload):
 
 def lambda_handler(event, context):
     allowed_origin = os.environ.get("ALLOWED_ORIGIN", "").strip()
-    model_id = os.environ.get("BEDROCK_MODEL_ID", "").strip()
-    region = os.environ.get("BEDROCK_REGION", "").strip()
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    model_id = os.environ.get("GROQ_MODEL", "").strip() or DEFAULT_GROQ_MODEL
+    fallback_model = os.environ.get("GROQ_FALLBACK_MODEL", DEFAULT_FALLBACK_MODEL).strip()
+    models = [model_id]
+    if fallback_model and fallback_model.lower() != "none" and fallback_model != model_id:
+        models.append(fallback_model)
 
     method = (
         (event.get("requestContext") or {})
@@ -200,8 +257,8 @@ def lambda_handler(event, context):
             allowed_origin,
         )
 
-    if not model_id or not region:
-        logger.error("Missing required Bedrock environment configuration.")
+    if not api_key:
+        logger.error("Missing required GROQ_API_KEY environment configuration.")
         return _error_response(
             500,
             "SERVER_MISCONFIGURED",
@@ -212,30 +269,21 @@ def lambda_handler(event, context):
     try:
         payload = _parse_body(event)
         messages = _validate_and_build_messages(payload)
+        messages = messages[-(MAX_HISTORY_SENT + 1):]
     except ValueError as exc:
         logger.info("Validation error: %s", str(exc))
         return _error_response(400, "INVALID_INPUT", str(exc), allowed_origin)
 
     try:
-        client = get_bedrock_client(region)
-        response = client.converse(
-            modelId=model_id,
-            system=[{"text": SYSTEM_PROMPT}],
-            messages=messages,
-            inferenceConfig={
-                "maxTokens": MAX_OUTPUT_TOKENS,
-                "temperature": 0.4,
-            },
-        )
-        content_blocks = (
-            response.get("output", {}).get("message", {}).get("content", [])
-        )
-        reply_parts = [
-            block["text"]
-            for block in content_blocks
-            if isinstance(block, dict) and isinstance(block.get("text"), str)
-        ]
-        reply = "\n".join(reply_parts).strip()
+        reply = ""
+        for index, candidate in enumerate(models):
+            try:
+                reply = _call_groq(api_key, candidate, messages)
+                break
+            except AssistantRateLimited:
+                logger.warning("Rate limit reached on model %s.", candidate)
+                if index == len(models) - 1:
+                    raise
         if not reply:
             return _error_response(
                 502,
@@ -246,9 +294,18 @@ def lambda_handler(event, context):
 
         logger.info("Assistant reply generated successfully.")
         return _json_response(200, {"reply": reply}, allowed_origin)
+    except AssistantRateLimited:
+        logger.warning("AI provider rate limit reached.")
+        return _error_response(
+            429,
+            "RATE_LIMITED",
+            "The assistant is busy right now. Please try again in a minute.",
+            allowed_origin,
+        )
     except Exception as exc:
         error_name = type(exc).__name__
-        logger.error("Bedrock invocation failed: %s", error_name)
+        status = getattr(exc, "code", "")
+        logger.error("AI provider call failed: %s %s", error_name, status)
         return _error_response(
             502,
             "UPSTREAM_ERROR",
