@@ -1,13 +1,38 @@
 export const TEAM_MEMBERS = [
   {
-    id: 'member-1',
-    name: 'Member 1',
-    role: 'Co-Creator & Student Developer',
+    id: 'vijaya-patil',
+    name: 'Vijaya Kishor Patil',
+    role: 'Project lead, frontend and UI/UX',
+    summary: 'Planned the product and built the WinterWise AI frontend',
   },
   {
-    id: 'member-2',
-    name: 'Member 2',
-    role: 'Co-Creator & Student Developer',
+    id: 'ujjwal-patil',
+    name: 'Ujjwal Jagdish Patil',
+    role: 'Cloud and backend engineer',
+    summary: 'Set up and deployed the AWS services behind WinterWise AI.',
+  },
+];
+
+export const AWS_ARCHITECTURE = [
+  {
+    service: 'AWS Amplify',
+    role: 'Hosting',
+  },
+  {
+    service: 'Amazon Cognito',
+    role: 'Login',
+  },
+  {
+    service: 'Amazon API Gateway',
+    role: 'Two HTTP APIs',
+  },
+  {
+    service: 'AWS Lambda',
+    role: 'Account and assistant',
+  },
+  {
+    service: 'Amazon DynamoDB',
+    role: 'Saved user data',
   },
 ];
 
@@ -31,6 +56,11 @@ export const DATA_SOURCES = [
     name: 'OpenFreeMap',
     purpose: 'Vector basemaps for Live Radar and Travel maps',
     url: 'https://openfreemap.org/',
+  },
+  {
+    name: 'Groq',
+    purpose: 'Hosted open-weight language model inference for the AI Assistant',
+    url: 'https://groq.com/',
   },
   {
     name: 'LGD via India Geodata',

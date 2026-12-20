@@ -1,18 +1,22 @@
 import {
   ArrowRight,
-  Clock,
   Compass,
   Database,
   ExternalLink,
   Info,
   Layers,
+  Server,
   Target,
   Users,
 } from 'lucide-react';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import PageHeader from '../components/PageHeader';
-import { DATA_SOURCES, TEAM_MEMBERS } from '../config/aboutConfig';
+import {
+  AWS_ARCHITECTURE,
+  DATA_SOURCES,
+  TEAM_MEMBERS,
+} from '../config/aboutConfig';
 
 export default function AboutPage() {
   return (
@@ -83,7 +87,7 @@ export default function AboutPage() {
           </Card>
         </div>
 
-        {/* How It Works (Honest Architecture) */}
+        {/* How It Works */}
         <Card>
           <div className="flex items-center gap-2 mb-3">
             <Layers className="h-5 w-5 text-winter-blue" aria-hidden="true" />
@@ -97,12 +101,11 @@ export default function AboutPage() {
               and computed directly from live Open-Meteo forecasts.
             </p>
             <p>
-              The <strong className="text-ink">AI Assistant</strong> calls a
-              hosted open-weight model through the Groq API via AWS Lambda and
-              Amazon API Gateway, with its API key stored only as a Lambda
-              environment variable. When no assistant API URL is configured
-              locally, it runs in fallback mode and labels replies as{' '}
-              <span className="font-semibold text-ink">Demo reply, not AI</span>.
+              The <strong className="text-ink">AI Assistant</strong> runs on AWS
+              Lambda behind Amazon API Gateway and calls a hosted open-weight
+              language model through the Groq API. Its API key is stored only on
+              the Lambda. It uses the live weather of the selected place to give
+              general winter guidance and does not provide medical diagnosis.
             </p>
           </div>
         </Card>
@@ -143,7 +146,7 @@ export default function AboutPage() {
           </ul>
         </Card>
 
-        {/* Team & Planned Features */}
+        {/* Team & Our AWS Architecture */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <div className="flex items-center gap-2 mb-4">
@@ -154,10 +157,15 @@ export default function AboutPage() {
               {TEAM_MEMBERS.map((member) => (
                 <div
                   key={member.id}
-                  className="rounded-xl border border-frost-gray bg-snow p-4"
+                  className="rounded-xl border border-frost-gray bg-snow p-4 space-y-1.5"
                 >
                   <div className="text-sm font-bold text-ink">{member.name}</div>
-                  <div className="text-xs text-ink-muted mt-0.5">{member.role}</div>
+                  <div className="text-xs font-semibold text-winter-blue">
+                    {member.role}
+                  </div>
+                  <p className="text-xs text-ink-muted leading-relaxed">
+                    {member.summary}
+                  </p>
                 </div>
               ))}
             </div>
@@ -165,17 +173,24 @@ export default function AboutPage() {
 
           <Card>
             <div className="flex items-center gap-2 mb-4">
-              <Clock className="h-5 w-5 text-amber" aria-hidden="true" />
+              <Server className="h-5 w-5 text-winter-blue" aria-hidden="true" />
               <h2 className="text-lg sm:text-xl font-bold text-ink">
-                Planned Features
+                Our AWS architecture
               </h2>
             </div>
-            <p className="text-sm text-ink-muted leading-relaxed">
-              <strong className="text-ink">Login / Sign Up</strong> and{' '}
-              <strong className="text-ink">My Account</strong> are currently
-              planned for future stages to support saved Indian cities and
-              personalized alert preferences.
-            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              {AWS_ARCHITECTURE.map((item) => (
+                <li
+                  key={item.service}
+                  className="rounded-xl border border-frost-gray bg-snow px-3.5 py-2.5"
+                >
+                  <div className="font-bold text-ink text-xs sm:text-sm">
+                    {item.service}
+                  </div>
+                  <div className="text-xs text-ink-muted">{item.role}</div>
+                </li>
+              ))}
+            </ul>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button to="/weather" variant="primary" size="sm">
                 Explore Winter Weather
