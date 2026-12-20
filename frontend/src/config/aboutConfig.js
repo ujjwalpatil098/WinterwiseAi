@@ -1,15 +1,15 @@
 export const TEAM_MEMBERS = [
   {
-    id: 'vijaya-patil',
-    name: 'Vijaya Kishor Patil',
-    role: 'Project lead, frontend and UI/UX',
-    summary: 'Planned the product and built the WinterWise AI frontend',
-  },
-  {
     id: 'ujjwal-patil',
     name: 'Ujjwal Jagdish Patil',
     role: 'Cloud and backend engineer',
     summary: 'Set up and deployed the AWS services behind WinterWise AI.',
+  },
+  {
+    id: 'vijaya-patil',
+    name: 'Vijaya Kishor Patil',
+    role: 'Project lead, frontend and UI/UX',
+    summary: 'Planned the product and built the WinterWise AI frontend',
   },
 ];
 

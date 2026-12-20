@@ -147,7 +147,7 @@ export default function AboutPage() {
         </Card>
 
         {/* Team & Our AWS Architecture */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <Card>
             <div className="flex items-center gap-2 mb-4">
               <Users className="h-5 w-5 text-winter-blue" aria-hidden="true" />
