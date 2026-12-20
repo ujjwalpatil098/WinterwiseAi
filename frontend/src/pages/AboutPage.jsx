@@ -97,10 +97,11 @@ export default function AboutPage() {
               and computed directly from live Open-Meteo forecasts.
             </p>
             <p>
-              The <strong className="text-ink">AI Assistant</strong> page is
-              wired for Amazon Bedrock (via AWS Lambda and API Gateway) once
-              deployed; when no backend endpoint is configured, it runs in demo
-              mode and clearly labels replies as{' '}
+              The <strong className="text-ink">AI Assistant</strong> calls a
+              hosted open-weight model through the Groq API via AWS Lambda and
+              Amazon API Gateway, with its API key stored only as a Lambda
+              environment variable. When no assistant API URL is configured
+              locally, it runs in fallback mode and labels replies as{' '}
               <span className="font-semibold text-ink">Demo reply, not AI</span>.
             </p>
           </div>
