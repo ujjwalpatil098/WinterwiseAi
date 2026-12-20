@@ -4,9 +4,11 @@ import {
   Marker,
   NavigationControl,
   addProtocol,
+  setWorkerUrl,
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Protocol } from 'pmtiles';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { RefreshCw } from 'lucide-react';
 import {
   BOUNDARY_FILES,
@@ -17,6 +19,7 @@ import {
   RAINVIEWER_MAX_ZOOM,
 } from '../../config/radarConfig';
 
+setWorkerUrl(workerUrl);
 const RADAR_SOURCE_ID = 'rainviewer-radar-source';
 const RADAR_LAYER_ID = 'rainviewer-radar-layer';
 

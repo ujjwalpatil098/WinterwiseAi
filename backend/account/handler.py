@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+from decimal import Decimal
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -30,11 +31,18 @@ def _cors_headers(allowed_origin):
     }
 
 
+def _json_default(value):
+    # DynamoDB returns every number as Decimal; convert back for JSON output.
+    if isinstance(value, Decimal):
+        return int(value) if value == value.to_integral_value() else float(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def _json_response(status_code, body, allowed_origin):
     return {
         "statusCode": status_code,
         "headers": _cors_headers(allowed_origin),
-        "body": json.dumps(body),
+        "body": json.dumps(body, default=_json_default),
     }
 
 
@@ -88,6 +96,16 @@ def _clean_str(value, max_len=MAX_TEXT_LEN):
     if not isinstance(value, str):
         raise ValueError("Expected string value.")
     return value.strip()[:max_len]
+
+
+def _to_decimal(value):
+    # DynamoDB (boto3) rejects Python floats, so numbers must be stored as Decimal.
+    if value is None:
+        return None
+    number = float(value)
+    if number != number or number in (float("inf"), float("-inf")):
+        raise ValueError("Coordinates must be finite numbers.")
+    return Decimal(str(number))
 
 
 def _validate_account_payload(event):
@@ -169,8 +187,8 @@ def _validate_account_payload(event):
                 "taluka": _clean_str(p.get("taluka", ""), 100),
                 "district": _clean_str(p.get("district", ""), 100),
                 "state": _clean_str(p.get("state", ""), 100),
-                "latitude": float(p["latitude"]) if p.get("latitude") is not None else None,
-                "longitude": float(p["longitude"]) if p.get("longitude") is not None else None,
+                "latitude": _to_decimal(p.get("latitude")),
+                "longitude": _to_decimal(p.get("longitude")),
             }
         )
 
