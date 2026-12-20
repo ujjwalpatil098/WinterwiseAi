@@ -2,9 +2,13 @@
 
 > Your Intelligent Winter Companion — built for Indian winters across cities, towns, and small villages.
 
-**Live App:** https://winterwise.amplify.app
-
 WinterWise AI helps people across India turn live winter weather data into practical decisions—what layers to wear, how to prepare a home or trip, what health and heating precautions to take, and where to travel in winter. Built for a hackathon by two students.
+
+- **Live app:** [https://winterwise.amplify.app](https://winterwise.amplify.app)
+- **Demo video:** [https://youtu.be/LO_JkAhFPjA](https://youtu.be/LO_JkAhFPjA)
+- **Code:** [https://github.com/ujjwalpatil098/WinterwiseAi](https://github.com/ujjwalpatil098/WinterwiseAi)
+- **Team:** Ujjwal Jagdish Patil (cloud and backend engineer) and Vijaya Kishor Patil (project lead, frontend and UI/UX)
+- Built for AWS Winter Hacks 2026.
 
 ---
 
@@ -115,4 +119,4 @@ Do not commit secret values. Configure these environment variable names in `.env
 
 ## AI Coding Tools Disclosure
 
-**Google Antigravity** and **Claude** were used as AI coding tools during the development of this project.
+Google Antigravity, Claude and ChatGPT were used as AI coding tools during the development of this project. The team reviewed and tested the results.
